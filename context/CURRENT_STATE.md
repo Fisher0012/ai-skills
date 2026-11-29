@@ -5,15 +5,15 @@
 - **Repository**: `https://github.com/Fisher0012/ai-skills` (private, `main`)
 - **Local Path**: `/Users/donnie/Desktop/AI-Skills`
 
-## 当前已入库技能（5 个）
+## 当前已入库技能（5 个）与配套手册
 
-| 套件 | 技能名 | 本地路径 | 状态 |
+| 套件 | 技能名 | 入口文件 | 面向人的安装与使用手册 |
 | :--- | :--- | :--- | :--- |
-| RS 套件 | `reframe` | `reframe/SKILL.md` | 已从 Gemini 技能库同步入库 |
-| RS 套件 | `sharpen` | `sharpen/SKILL.md` | 已从 Gemini 技能库同步入库 |
-| 全局上下文管理 | `git-project-governance` | `git-project-governance/SKILL.md` + `scripts/context_guard.py` | 已入库 |
-| 全局上下文管理 | `resume` | `resume/SKILL.md` | 已入库 |
-| 全局上下文管理 | `save` | `save/SKILL.md` | 已入库 |
+| RS 套件 | `reframe` | `reframe/SKILL.md` | `docs/RS-GUIDE.md` |
+| RS 套件 | `sharpen` | `sharpen/SKILL.md` | `docs/RS-GUIDE.md` |
+| 全局上下文管理 | `git-project-governance` | `git-project-governance/SKILL.md` + `scripts/context_guard.py` | `docs/CONTEXT-GOVERNANCE-GUIDE.md` |
+| 全局上下文管理 | `resume` | `resume/SKILL.md` | `docs/CONTEXT-GOVERNANCE-GUIDE.md` |
+| 全局上下文管理 | `save` | `save/SKILL.md` | `docs/CONTEXT-GOVERNANCE-GUIDE.md` |
 
 ## 工具分工
 

@@ -7,13 +7,36 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 ### 1. RS 套件（需求定名与深度打磨）
 - [`reframe`](reframe/SKILL.md)：将模糊、口语化的任务描述重构为精准领域术语，跨界借鉴相邻领域并重写需求（只定名不执行）。
 - [`sharpen`](sharpen/SKILL.md)：在不扩大范围的前提下挖深已明确的任务，补齐专家步骤、一手材料与客观验收标准（只重写 Prompt 不执行）。
+- **安装与使用手册**：[`docs/RS-GUIDE.md`](docs/RS-GUIDE.md)
 
 ### 2. 全局上下文管理机制（v3.0）
 - [`git-project-governance`](git-project-governance/SKILL.md)：跨 Gemini 与 Antigravity 的防漂移 Git 治理体系，含确定性校验脚本 [`scripts/context_guard.py`](git-project-governance/scripts/context_guard.py)。
 - [`resume`](resume/SKILL.md)：新窗口或跨工具接力时同步仓库、按渐进式披露读取上下文并输出对齐简报。
 - [`save`](save/SKILL.md)：窗口封箱时高保真压缩状态、运行防呆校验并通过 `LocalGitHubQueue` 推送检查点。
+- **安装与使用手册**：[`docs/CONTEXT-GOVERNANCE-GUIDE.md`](docs/CONTEXT-GOVERNANCE-GUIDE.md)
 
-## 日常协作约定
+## 快速安装指南
 
+### 方式 A：在 Gemini 中导入技能（推荐）
+1. 在 Gemini 中连接本仓库目录（`/Users/donnie/Desktop/AI-Skills`），或通过 **Skills Manager** 上传对应技能文件夹（如 `reframe/`、`sharpen/`、`git-project-governance/`、`resume/`、`save/`）。
+2. 每个技能文件夹均以 `SKILL.md` 为入口；若包含附属脚本（如 `git-project-governance/scripts/context_guard.py`），需将整个文件夹一起导入。
+3. 也可以直接在 Gemini 对话中让 AI 读取本地 `<skill-name>/SKILL.md` 并调用技能保存功能一键入库。
+
+### 方式 B：在 Antigravity / Claude Code / Cursor 中使用
+- 直接将本仓库 `git clone` 到本地任意工作目录，在项目或对话中引用对应的 `<skill-name>/SKILL.md`。
+- 若启用全局上下文管理机制，在目标项目根目录执行一次部署（详见 [`docs/CONTEXT-GOVERNANCE-GUIDE.md`](docs/CONTEXT-GOVERNANCE-GUIDE.md)），让 `CLAUDE.md`（`@AGENTS.md`）自动生效。
+
+## 速查：什么时候用哪个技能？
+
+| 你现在的状态 | 应该输入什么 | 预期结果 |
+| :--- | :--- | :--- |
+| 想要某个效果，但叫不出专业词 | `/reframe` + 口语描述 / 相关文件 | 输出 8–12 个专家术语、跨界参考与重写版需求（**不直接干活**） |
+| 目标已经清楚，但想拉高到专家级标准 | `/sharpen` + 任务描述 | 输出专家补充步骤、一手材料、方法工具与客观验收版 Prompt（**不直接干活**） |
+| 开新窗口或切工具继续做旧项目 | `/resume <项目或仓库名>` | 自动拉取最新 Git 状态，返回 ≤ 5 行对齐简报 |
+| 准备关窗口或切换工具前保存进度 | `/save` 或 `封箱` | 压缩上下文、跑防呆校验并推送检查点，返回 Commit SHA |
+
+## 日常维护约定
+
+- `SKILL.md` 保持精简，只放给 AI 执行的核心规则；面向人的安装教程与使用示例统一放在 `README.md` 与 `docs/`。
 - 所有改动通过 `git-project-governance/scripts/context_guard.py` 校验后再推送。
-- 详细规则见 [`AGENTS.md`](AGENTS.md)，当前状态见 [`context/CURRENT_STATE.md`](context/CURRENT_STATE.md)。
+- 仓库治理规则见 [`AGENTS.md`](AGENTS.md)，当前状态见 [`context/CURRENT_STATE.md`](context/CURRENT_STATE.md)。

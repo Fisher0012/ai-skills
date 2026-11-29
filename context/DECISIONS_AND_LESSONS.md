@@ -16,3 +16,15 @@
 - **Explicitly Rejected Alternatives**:
   - 建为公开仓库（Public）：未确认是否包含个人工作流或内部路径前默认私有更安全。
   - 迁入 `skills/<skill-name>/` 二级目录：会打断其他窗口已沉淀的根目录路径，且增加维护层级，当前规模下收益不足。
+
+## ADR-002: 面向人的安装/使用手册与 AI 执行指令分离存放（2026-11-29）
+
+- **Status**: Active
+- **Decision**:
+  - 保持各 `<skill-name>/SKILL.md` 精简，仅保留 AI 执行所需的触发条件、步骤与 Gotchas。
+  - 将面向人的安装指南、套件协同规则、示例与避坑手册统一放在根目录 `README.md` 与 `docs/<SUITE>-GUIDE.md`（首期落地 `docs/RS-GUIDE.md` 与 `docs/CONTEXT-GOVERNANCE-GUIDE.md`）。
+- **Rationale**:
+  - `SKILL.md` 在每次技能触发时会被完整加载进 AI 上下文；把人类安装教程塞进 `SKILL.md` 会浪费 token 预算并稀释指令信噪比。
+  - 按套件集中成独立手册更便于解释多技能组合工作流（如 `reframe -> sharpen`、`resume -> 盘中治理 -> save`）。
+- **Explicitly Rejected Alternatives**:
+  - 把安装教程和示例直接写进每个 `SKILL.md`：会显著膨胀运行时上下文，且同一套件内的多技能会出现重复说明。

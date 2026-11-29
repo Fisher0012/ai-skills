@@ -2,6 +2,11 @@
 
 倒序记录（最新在最前），上限 200 行 / 15 条；超出时归档至 `context/archive/SESSION_LOG_YYYY-MM.md`。
 
+## 2026-11-29 23:12 +09:00 [Gemini]
+- **Summary**: 检查现有两套技能文档，确认 `SKILL.md` 仅含给 AI 看的触发/步骤规则，缺少面向人的安装步骤与套件协同使用手册；新增 `docs/RS-GUIDE.md` 与 `docs/CONTEXT-GOVERNANCE-GUIDE.md`，并在 `README.md` 补充快速安装指南与场景速查表，记录 ADR-002 后校验推送。
+- **Files Touched**: `README.md`, `docs/RS-GUIDE.md`, `docs/CONTEXT-GOVERNANCE-GUIDE.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`
+- **Handoff**: 两套核心技能的安装与使用说明已补齐；后续新增技能沿用「`SKILL.md` 给 AI + `docs/` 给人类」分层即可。
+
 ## 2026-11-29 15:16 +09:00 [Gemini]
 - **Summary**: 创建私有 GitHub 仓库 `Fisher0012/ai-skills`；盘点本地 `/Users/donnie/Desktop/AI-Skills` 中已有的全局上下文管理 3 件套（`git-project-governance`、`resume`、`save`）；发现 RS 套件（`reframe`、`sharpen`）尚未落盘到本地目录，已从 Gemini 用户技能库同步补齐；完成 v3.0 治理文件（`AGENTS.md`、`CLAUDE.md`、`context/*`、`.githooks/pre-commit`、`README.md`、`.gitignore`）初始化与首次提交推送。
 - **Files Touched**: `AGENTS.md`, `CLAUDE.md`, `README.md`, `.gitignore`, `.githooks/pre-commit`, `reframe/SKILL.md`, `sharpen/SKILL.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`

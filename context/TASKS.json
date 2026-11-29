@@ -6,10 +6,19 @@
     "status": "done",
     "acceptance_criteria": "GitHub 私有仓库创建成功，本地完成 git init、5 个核心技能入库、context_guard.py 校验通过并成功推送至 main 分支。",
     "verified_at": "2026-11-29T15:16:00+09:00",
-    "commit_sha": "2b0508b"
+    "commit_sha": "78f2a45"
   },
   {
     "id": "SKILL-002",
+    "title": "为 RS 套件与全局上下文管理机制补充面向人的安装指南与使用规则手册",
+    "priority": "P0",
+    "status": "done",
+    "acceptance_criteria": "README.md 补充快速安装与速查表，新增 docs/RS-GUIDE.md 与 docs/CONTEXT-GOVERNANCE-GUIDE.md，通过 context_guard.py 校验并推送至 main。",
+    "verified_at": "2026-11-29T23:12:00+09:00",
+    "commit_sha": "pending-push"
+  },
+  {
+    "id": "SKILL-003",
     "title": "确认是否归档其余既有个人技能（如 idol-aesthetic-video-edit）并建立技能同步规范",
     "priority": "P1",
     "status": "todo",
