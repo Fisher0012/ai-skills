@@ -6,7 +6,7 @@
     "status": "done",
     "acceptance_criteria": "GitHub 私有仓库创建成功，本地完成 git init、5 个核心技能入库、context_guard.py 校验通过并成功推送至 main 分支。",
     "verified_at": "2026-11-29T15:16:00+09:00",
-    "commit_sha": "pending-initial-push"
+    "commit_sha": "2b0508b"
   },
   {
     "id": "SKILL-002",
