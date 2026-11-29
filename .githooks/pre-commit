@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+if [ -f "$REPO_ROOT/git-project-governance/scripts/context_guard.py" ]; then
+  python3 "$REPO_ROOT/git-project-governance/scripts/context_guard.py" "$REPO_ROOT"
+elif [ -f "/tmp/context_guard.py" ]; then
+  python3 "/tmp/context_guard.py" "$REPO_ROOT"
+fi

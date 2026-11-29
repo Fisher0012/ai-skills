@@ -1,0 +1,30 @@
+# CURRENT_STATE.md
+
+- **Last Updated**: 2026-11-29 15:16 +09:00
+- **Active Stage Gate**: Stage 1 — 仓库初始化与核心技能基线入库（已完成） -> 进入 Stage 2 持续迭代与新技能沉淀
+- **Repository**: `https://github.com/Fisher0012/ai-skills` (private, `main`)
+- **Local Path**: `/Users/donnie/Desktop/AI-Skills`
+
+## 当前已入库技能（5 个）
+
+| 套件 | 技能名 | 本地路径 | 状态 |
+| :--- | :--- | :--- | :--- |
+| RS 套件 | `reframe` | `reframe/SKILL.md` | 已从 Gemini 技能库同步入库 |
+| RS 套件 | `sharpen` | `sharpen/SKILL.md` | 已从 Gemini 技能库同步入库 |
+| 全局上下文管理 | `git-project-governance` | `git-project-governance/SKILL.md` + `scripts/context_guard.py` | 已入库 |
+| 全局上下文管理 | `resume` | `resume/SKILL.md` | 已入库 |
+| 全局上下文管理 | `save` | `save/SKILL.md` | 已入库 |
+
+## 工具分工
+
+- **`[Gemini]`**：技能构思、创建/更新、与内置 Gemini Skills 双向同步、复盘经验沉淀、通过 `LocalGitHubQueue` 提交推送。
+- **`[Antigravity]`**：涉及复杂本地脚本开发、自动化测试套件或批量结构重构时接力协作。
+
+## 当前阻塞项
+
+- 无阻塞项。
+
+## 下一步 P0
+
+1. 确认是否将其他既有个人技能（如 `idol-aesthetic-video-edit`）一并归档进本仓库。
+2. 建立 `docs/` 技能编写最佳实践与常见踩坑手册（按后续实战经验逐步沉淀）。

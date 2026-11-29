@@ -1,0 +1,8 @@
+# SESSION_LOG.md
+
+倒序记录（最新在最前），上限 200 行 / 15 条；超出时归档至 `context/archive/SESSION_LOG_YYYY-MM.md`。
+
+## 2026-11-29 15:16 +09:00 [Gemini]
+- **Summary**: 创建私有 GitHub 仓库 `Fisher0012/ai-skills`；盘点本地 `/Users/donnie/Desktop/AI-Skills` 中已有的全局上下文管理 3 件套（`git-project-governance`、`resume`、`save`）；发现 RS 套件（`reframe`、`sharpen`）尚未落盘到本地目录，已从 Gemini 用户技能库同步补齐；完成 v3.0 治理文件（`AGENTS.md`、`CLAUDE.md`、`context/*`、`.githooks/pre-commit`、`README.md`、`.gitignore`）初始化与首次提交推送。
+- **Files Touched**: `AGENTS.md`, `CLAUDE.md`, `README.md`, `.gitignore`, `.githooks/pre-commit`, `reframe/SKILL.md`, `sharpen/SKILL.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`
+- **Handoff**: 仓库基线已就绪，后续创建或迭代技能时，保持仓库与 Gemini 用户技能库双向同步即可。
