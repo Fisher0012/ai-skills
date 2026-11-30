@@ -2,6 +2,11 @@
 
 倒序记录（最新在最前），上限 200 行 / 15 条；超出时归档至 `context/archive/SESSION_LOG_YYYY-MM.md`。
 
+## 2026-11-30 17:00 +09:00 [Gemini]
+- **Summary**: 为 `editorial-card-studio` 绑定快捷触发口令 `/ed`，同步更新 Gemini 全局技能库、仓库 `SKILL.md` 与 `README.md` 速查表。
+- **Files Touched**: `editorial-card-studio/SKILL.md`, `README.md`, `context/SESSION_LOG.md`
+- **Handoff**: 任意新窗口直接输入 `/ed + 大白话需求` 即可一键调用 `editorial-card-studio`。
+
 ## 2026-11-30 16:46 +09:00 [Gemini]
 - **Summary**: 完成 `editorial-card-studio` 6 轮实战视觉压测（4 张暖纸参考风格轮播 + 3 轮细节精修、`midnight-slate` Token 一键暗色换肤、3 张 1:1 `gallery-minimal` 金句卡、`editorial-paper` 插画封面、瑞士粗野主义 3:4 展览海报、克莱因蓝×柠檬黄拼贴封面）；将实战经验沉淀为 `SKILL.md` v1.1（双轨制 Track A/B + 4 条视觉自检红线）与第 5 套内置主题 `warm-editorial-tri.css`，同步更新 Gemini 全局技能并校验推送至 GitHub。
 - **Files Touched**: `editorial-card-studio/SKILL.md`, `editorial-card-studio/assets/themes/warm-editorial-tri.css`, `editorial-card-studio/references/design-system-and-cjk.md`, `docs/EDITORIAL-CARD-STUDIO-GUIDE.md`, `README.md`, `.gitignore`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`

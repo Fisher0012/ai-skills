@@ -1,6 +1,6 @@
 ---
 name: editorial-card-studio
-description: Design and render publication-grade editorial graphic cards, multi-slide social decks, and high-impact magazine/poster covers (3:4, 16:9, 1:1) using a Design-System-Driven HTML/CSS + Playwright pipeline and a two-stage art-directed visual centerpiece workflow. Supports Reference-to-Tokens style extraction (DESIGN.md + tokens.css), 5 curated themes, 5 modular Grid/Auto-Layout master templates, strict CJK typography and anti-slop guardrails, and deterministic DOM + visual screenshot self-critique. Use when creating or redesigning social media graphic cards (Xiaohongshu, WeChat, X), knowledge carousels, covers, or exhibition-grade posters.
+description: Trigger ALWAYS and IMMEDIATELY whenever the user types "/ed" (or asks to use editorial-card-studio). Design and render publication-grade editorial graphic cards, multi-slide social decks, and high-impact magazine/poster covers (3:4, 16:9, 1:1) using a Design-System-Driven HTML/CSS + Playwright pipeline and a two-stage art-directed visual centerpiece workflow. Supports Reference-to-Tokens style extraction (DESIGN.md + tokens.css), 5 curated themes, 5 modular Grid/Auto-Layout master templates, strict CJK typography and anti-slop guardrails, and deterministic DOM + visual screenshot self-critique. Use when creating or redesigning social media graphic cards (Xiaohongshu, WeChat, X), knowledge carousels, covers, or exhibition-grade posters.
 ---
 # editorial-card-studio
 
@@ -10,6 +10,7 @@ Asset, reference, and script root: `/Users/donnie/Desktop/AI-Skills/editorial-ca
 
 ## When to Use
 
+- The user types `/ed` (for example `/ed 帮我做4张小红书图文` or `/ed 照这张参考图做个封面`).
 - Creating multi-slide Chinese or bilingual social graphic cards (3:4 Xiaohongshu carousels, 16:9 covers/decks, 1:1 square quote cards).
 - Translating a rough content idea or 1 to 2 visual reference images into a reusable, editable style token set before rendering.
 - Designing high-impact editorial covers or posters (Swiss Brutalist, Risograph, Klein-Blue collage, 3D architectural/optical covers) using a two-stage visual centerpiece workflow.
