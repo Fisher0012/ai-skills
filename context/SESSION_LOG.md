@@ -2,6 +2,11 @@
 
 倒序记录（最新在最前），上限 200 行 / 15 条；超出时归档至 `context/archive/SESSION_LOG_YYYY-MM.md`。
 
+## 2026-11-30 13:13 +09:00 [Gemini]
+- **Summary**: 基于 3 路并行开源调研结论，自研并沉淀多文件图文技能 `editorial-card-studio`（含 `SKILL.md`、中文排版与反 AI 味护栏、参考图提色脚本 `extract_palette.py`、4 套主题令牌、5 种模块化母版 `deck-shell.html`、Playwright 6 规则 DOM 质检脚本 `render_cards.mjs` 与使用手册），实测 `extract_palette.py` 通过并同步安装至 Gemini 全局与 GitHub 仓库。
+- **Files Touched**: `editorial-card-studio/*`, `docs/EDITORIAL-CARD-STUDIO-GUIDE.md`, `README.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`
+- **Handoff**: `editorial-card-studio` 已入库且在 Gemini 全局生效；后续可在实际图文项目中直接试跑并按实战反馈持续扩充母版或主题。
+
 ## 2026-11-30 11:44 +09:00 [Gemini]
 - **Summary**: 从 `google-gemini/demolab` 引入 `deep-research` 与 `gemini-frontend-design` 归档至本仓库（保留 Apache-2.0 来源元数据），将 `deep-research` 安装到 Gemini 全局技能库，记录 ADR-003，校验并推送至 GitHub。
 - **Files Touched**: `deep-research/SKILL.md`, `gemini-frontend-design/SKILL.md`, `README.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`

@@ -5,7 +5,7 @@
 - **Repository**: `https://github.com/Fisher0012/ai-skills` (private, `main`)
 - **Local Path**: `/Users/donnie/Desktop/AI-Skills`
 
-## 当前已入库技能（7 个）与配套手册
+## 当前已入库技能（8 个）与配套手册
 
 | 套件 | 技能名 | 入口文件 | 面向人的安装与使用手册 / 说明 |
 | :--- | :--- | :--- | :--- |
@@ -16,6 +16,7 @@
 | 全局上下文管理 | `save` | `save/SKILL.md` | `docs/CONTEXT-GOVERNANCE-GUIDE.md` |
 | Google DemoLab | `deep-research` | `deep-research/SKILL.md` | 已同步安装至 Gemini 全局；Antigravity / BOT 通用 |
 | Google DemoLab | `gemini-frontend-design` | `gemini-frontend-design/SKILL.md` | 仅建议装在跑 Gemini 的 Antigravity / BOT 专属目录 |
+| 自研图文系统 | `editorial-card-studio` | `editorial-card-studio/SKILL.md` + `scripts/` + `assets/` | `docs/EDITORIAL-CARD-STUDIO-GUIDE.md` |
 
 ## 工具分工
 

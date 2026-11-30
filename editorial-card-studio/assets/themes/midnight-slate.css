@@ -1,0 +1,30 @@
+/* Theme: Midnight Slate — 深岩极客暗色风（深石墨底 + 琥珀金强调，拒用廉价霓虹紫） */
+:root {
+  --bg-canvas: #121417;
+  --bg-surface: #1B1F24;
+  --ink-primary: #F4F5F7;
+  --ink-secondary: #D1D5DB;
+  --ink-muted: #9CA3AF;
+  --accent: #E5A93C;
+  --accent-soft: rgba(229, 169, 60, 0.12);
+  --border-subtle: rgba(244, 245, 247, 0.14);
+
+  --font-display: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-body: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+
+  --fs-cover: 82px;
+  --fs-h2: 48px;
+  --fs-body: 31px;
+  --fs-meta: 24px;
+
+  --lh-cover: 1.22;
+  --lh-h2: 1.35;
+  --lh-body: 1.74;
+
+  --pad-x: 78px;
+  --pad-y: 82px;
+  --gap-section: 44px;
+  --gap-item: 26px;
+  --radius-card: 10px;
+  --border-w: 1px;
+}

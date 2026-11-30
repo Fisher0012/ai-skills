@@ -1,0 +1,30 @@
+/* Theme: Gallery Minimal — 画廊极简风（纯白克制大留白 + 森林绿点睛） */
+:root {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F7F8F7;
+  --ink-primary: #111312;
+  --ink-secondary: #373D3A;
+  --ink-muted: #6C7570;
+  --accent: #1E6B4B;
+  --accent-soft: rgba(30, 107, 75, 0.08);
+  --border-subtle: rgba(17, 19, 18, 0.10);
+
+  --font-display: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-body: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+
+  --fs-cover: 80px;
+  --fs-h2: 48px;
+  --fs-body: 31px;
+  --fs-meta: 24px;
+
+  --lh-cover: 1.24;
+  --lh-h2: 1.36;
+  --lh-body: 1.78;
+
+  --pad-x: 84px;
+  --pad-y: 88px;
+  --gap-section: 48px;
+  --gap-item: 28px;
+  --radius-card: 14px;
+  --border-w: 1px;
+}

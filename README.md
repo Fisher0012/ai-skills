@@ -19,6 +19,10 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 - [`deep-research`](deep-research/SKILL.md)：21 行极简多 Agent 并行深度调研指南（3–5 路子 Agent、单路 8–12 次搜索预算、防拖尾卡死、一手信源与 `Unresolved` 未决段）。来源：[google-gemini/demolab](https://github.com/google-gemini/demolab/blob/main/skills/deep-research/SKILL.md)。
 - [`gemini-frontend-design`](gemini-frontend-design/SKILL.md)：245 行面向 Gemini 4 审美纠偏的反 AI 味前端设计规范（首屏形态、色彩字体约束、反模式清单与桌面/移动端实图自检；建议仅装在跑 Gemini 模型的 Antigravity 中）。来源：[google-gemini/demolab](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md)。
 
+### 4. 自研图文设计系统（Design-System-Driven）
+- [`editorial-card-studio`](editorial-card-studio/SKILL.md)：面向个人多项目内容生产的编程式图文技能。支持参考图逆向提色与 `DESIGN.md` / `tokens.css` 风格微调、4 套高审美预设主题、5 种模块化网格母版（`cover` / `insight` / `checklist` / `comparison` / `split-visual`）× 3 种画幅（`3:4` / `16:9` / `1:1`）、严格中文 CJK 排版与反 AI 味护栏，以及 Playwright 2x 高清渲染与 6 规则 DOM 质检闭环。
+- **安装与使用手册**：[`docs/EDITORIAL-CARD-STUDIO-GUIDE.md`](docs/EDITORIAL-CARD-STUDIO-GUIDE.md)
+
 ## 快速安装指南
 
 ### 方式 A：在 Gemini 中导入技能（推荐）

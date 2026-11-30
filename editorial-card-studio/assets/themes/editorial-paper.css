@@ -1,0 +1,30 @@
+/* Theme: Editorial Paper — 报刊纸质社论风（高质感中文阅读与深度观点卡） */
+:root {
+  --bg-canvas: #F6F3EC;
+  --bg-surface: #FFFFFF;
+  --ink-primary: #1A1918;
+  --ink-secondary: #3E3C39;
+  --ink-muted: #6E6A63;
+  --accent: #B8332A;
+  --accent-soft: rgba(184, 51, 42, 0.08);
+  --border-subtle: rgba(26, 25, 24, 0.14);
+
+  --font-display: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --font-body: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+
+  --fs-cover: 84px;
+  --fs-h2: 50px;
+  --fs-body: 32px;
+  --fs-meta: 24px;
+
+  --lh-cover: 1.24;
+  --lh-h2: 1.36;
+  --lh-body: 1.76;
+
+  --pad-x: 80px;
+  --pad-y: 84px;
+  --gap-section: 44px;
+  --gap-item: 26px;
+  --radius-card: 6px;
+  --border-w: 1px;
+}

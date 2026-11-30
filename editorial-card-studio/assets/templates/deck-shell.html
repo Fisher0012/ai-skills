@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editorial Card Studio</title>
+  <style>
+    :root {
+      --bg-canvas: #F6F3EC;
+      --bg-surface: #FFFFFF;
+      --ink-primary: #1A1918;
+      --ink-secondary: #3E3C39;
+      --ink-muted: #6E6A63;
+      --accent: #B8332A;
+      --accent-soft: rgba(184, 51, 42, 0.08);
+      --border-subtle: rgba(26, 25, 24, 0.14);
+
+      --font-display: "Songti SC", "Noto Serif SC", Georgia, serif;
+      --font-body: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+      --fs-cover: 84px;
+      --fs-h2: 50px;
+      --fs-body: 32px;
+      --fs-meta: 24px;
+      --lh-cover: 1.24;
+      --lh-h2: 1.36;
+      --lh-body: 1.76;
+
+      --pad-x: 80px;
+      --pad-y: 84px;
+      --gap-section: 44px;
+      --gap-item: 26px;
+      --radius-card: 6px;
+      --border-w: 1px;
+    }
+
+    /*__THEME_CSS__*/
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      line-break: strict;
+      overflow-wrap: break-word;
+    }
+
+    .card-canvas {
+      width: 100vw;
+      height: 100vh;
+      padding: var(--pad-y) var(--pad-x);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: var(--gap-section);
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 20px;
+      border-bottom: var(--border-w) solid var(--border-subtle);
+      font-size: var(--fs-meta);
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .card-header .series-name {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .card-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: var(--border-w) solid var(--border-subtle);
+      font-size: var(--fs-meta);
+      color: var(--ink-muted);
+    }
+
+    /* Layout 1: Cover */
+    .layout-cover .card-main {
+      justify-content: space-between;
+      gap: var(--gap-section);
+      padding: 20px 0;
+    }
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: var(--fs-cover);
+      line-height: var(--lh-cover);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--ink-primary);
+    }
+    .cover-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .cover-subtitle {
+      font-size: calc(var(--fs-body) * 1.12);
+      line-height: var(--lh-body);
+      color: var(--ink-secondary);
+      max-width: 92%;
+    }
+    .cover-accent-rule {
+      width: 96px;
+      height: 6px;
+      background: var(--accent);
+      margin-bottom: 28px;
+    }
+
+    /* Layout 2: Insight / Quote */
+    .layout-insight .card-main {
+      justify-content: center;
+      gap: 36px;
+    }
+    .insight-stat {
+      font-family: var(--font-display);
+      font-size: calc(var(--fs-cover) * 1.15);
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .insight-headline {
+      font-family: var(--font-display);
+      font-size: calc(var(--fs-h2) * 1.12);
+      line-height: var(--lh-h2);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .insight-body {
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      color: var(--ink-secondary);
+      padding-left: 28px;
+      border-left: 4px solid var(--accent);
+    }
+
+    /* Layout 3: Checklist / Steps */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--fs-h2);
+      line-height: var(--lh-h2);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 36px;
+    }
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-item);
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 20px;
+      align-items: baseline;
+      padding-bottom: var(--gap-item);
+      border-bottom: var(--border-w) solid var(--border-subtle);
+    }
+    .step-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: calc(var(--fs-body) * 1.05);
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .step-heading {
+      font-size: var(--fs-body);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+    .step-desc {
+      font-size: calc(var(--fs-body) * 0.90);
+      line-height: var(--lh-body);
+      color: var(--ink-secondary);
+    }
+
+    /* Layout 4: Comparison Table */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-surface);
+      border: var(--border-w) solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .comp-table th, .comp-table td {
+      text-align: left;
+      padding: 24px 26px;
+      font-size: calc(var(--fs-body) * 0.88);
+      line-height: 1.55;
+      border-bottom: var(--border-w) solid var(--border-subtle);
+      vertical-align: top;
+    }
+    .comp-table th {
+      font-weight: 700;
+      color: var(--ink-primary);
+      background: var(--accent-soft);
+    }
+    .comp-table td:first-child {
+      font-weight: 600;
+      color: var(--ink-primary);
+      width: 26%;
+    }
+    .comp-table tr:last-child td { border-bottom: none; }
+
+    /* Layout 5: Split Visual (Image / SVG Slot) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      gap: 36px;
+      height: 100%;
+      min-height: 0;
+    }
+    .ratio-16-9 .split-grid {
+      grid-template-columns: 1.05fr 1fr;
+      grid-template-rows: 1fr;
+      align-items: center;
+      gap: 56px;
+    }
+    .visual-slot {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      background: var(--bg-surface);
+      border: var(--border-w) solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .visual-slot img, .visual-slot svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .split-body {
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      color: var(--ink-secondary);
+    }
+
+    /* 16:9 Horizontal Rhythm Tuning */
+    .ratio-16-9 {
+      --pad-x: 112px;
+      --pad-y: 72px;
+      --fs-cover: 88px;
+      --fs-h2: 52px;
+      --fs-body: 30px;
+      --gap-section: 36px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const payload = __CARD_JSON__;
+    const { meta, ratio, index, total, card } = payload;
+    const ratioClass = "ratio-" + String(ratio || "3:4").replace(":", "-");
+    const layoutClass = "layout-" + (card.layout || "insight");
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderHighlight(s) {
+      // Allow **accent** emphasis without raw HTML injection
+      return esc(s).replace(/\*\*(.+?)\*\*/g, "<em>$1</em>");
+    }
+
+    let mainHtml = "";
+    if (card.layout === "cover") {
+      const visual = card.image
+        ? `<div class="visual-slot" style="max-height: 460px;"><img src="${esc(card.image)}" alt="" /></div>`
+        : (card.svg ? `<div class="visual-slot" style="max-height: 460px;">${card.svg}</div>` : "");
+      mainHtml = `
+        <div>
+          <div class="cover-accent-rule"></div>
+          <h1 class="cover-title">${renderHighlight(card.title)}</h1>
+        </div>
+        ${visual}
+        ${card.subtitle ? `<p class="cover-subtitle">${esc(card.subtitle)}</p>` : ""}
+      `;
+    } else if (card.layout === "insight") {
+      mainHtml = `
+        ${card.stat ? `<div class="insight-stat">${esc(card.stat)}</div>` : ""}
+        <h2 class="insight-headline">${esc(card.title)}</h2>
+        ${card.body ? `<p class="insight-body">${esc(card.body)}</p>` : ""}
+      `;
+    } else if (card.layout === "checklist") {
+      const items = (card.items || []).map((it, i) => `
+        <li class="step-item">
+          <span class="step-num">${String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <div class="step-heading">${esc(it.title)}</div>
+            ${it.desc ? `<p class="step-desc">${esc(it.desc)}</p>` : ""}
+          </div>
+        </li>
+      `).join("");
+      mainHtml = `
+        <h2 class="section-title">${esc(card.title)}</h2>
+        <ol class="step-list">${items}</ol>
+      `;
+    } else if (card.layout === "comparison") {
+      const headers = (card.columns || ["维度", "方案 A", "方案 B"]).map(h => `<th>${esc(h)}</th>`).join("");
+      const rows = (card.rows || []).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+      mainHtml = `
+        <h2 class="section-title">${esc(card.title)}</h2>
+        <table class="comp-table">
+          <thead><tr>${headers}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    } else if (card.layout === "split-visual") {
+      const visual = card.image
+        ? `<img src="${esc(card.image)}" alt="" />`
+        : (card.svg || "");
+      mainHtml = `
+        <div class="split-grid">
+          <div>
+            <h2 class="section-title">${esc(card.title)}</h2>
+            ${card.body ? `<p class="split-body">${esc(card.body)}</p>` : ""}
+          </div>
+          <div class="visual-slot">${visual}</div>
+        </div>
+      `;
+    }
+
+    document.getElementById("app").innerHTML = `
+      <article class="card-canvas ${ratioClass} ${layoutClass}">
+        <header class="card-header">
+          <span class="series-name">${esc(meta.series || "EDITORIAL STUDIO")}</span>
+          <span>${esc(meta.issue || "")}</span>
+        </header>
+        <main class="card-main">${mainHtml}</main>
+        <footer class="card-footer">
+          <span>${esc(meta.author || "")}</span>
+          <span>${index} / ${total}</span>
+        </footer>
+      </article>
+    `;
+  </script>
+</body>
+</html>

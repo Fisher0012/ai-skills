@@ -1,0 +1,30 @@
+/* Theme: Swiss Ink — 瑞士网格冷峻风（适合数据、框架对比与硬核复盘） */
+:root {
+  --bg-canvas: #F2F4F7;
+  --bg-surface: #FFFFFF;
+  --ink-primary: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #64748B;
+  --accent: #1D4ED8;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --border-subtle: rgba(15, 23, 42, 0.16);
+
+  --font-display: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+  --font-body: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+
+  --fs-cover: 82px;
+  --fs-h2: 48px;
+  --fs-body: 31px;
+  --fs-meta: 24px;
+
+  --lh-cover: 1.20;
+  --lh-h2: 1.34;
+  --lh-body: 1.72;
+
+  --pad-x: 76px;
+  --pad-y: 80px;
+  --gap-section: 42px;
+  --gap-item: 24px;
+  --radius-card: 0px;
+  --border-w: 1.5px;
+}

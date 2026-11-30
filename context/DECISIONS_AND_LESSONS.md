@@ -40,3 +40,14 @@
   - 统一由 `Fisher0012/ai-skills` 作为唯一资产库维护，避免多端版本漂移；按模型特性隔离前端设计技能可避免对 Claude/Codex 等非 Gemini 模型产生过度纠偏与上下文膨胀。
 - **Explicitly Rejected Alternatives**:
   - 将两个技能无差别装入 `~/.agents/skills/` 通用目录：会导致非 Gemini 模型的每次前端任务加载 15.6 KB 针对性规则，性价比低。
+
+## ADR-004: 自研个人干净版权图文技能 `editorial-card-studio`（2026-11-30）
+
+- **Status**: Active
+- **Decision**:
+  - 自建 `editorial-card-studio/` 多文件技能，采用「`DESIGN.md` + `tokens.css`（风格层）+ `deck-shell.html`（5 母版 × 3 画幅）+ `deck.json`（内容层）+ Playwright 6 规则 DOM 质检 + `extract_palette.py` 参考图测色」架构。
+- **Rationale**:
+  - 彻底解决纯文生图中文错字与不可微调痛点，补齐开源社区缺少的「静态参考图 → 中文卡片 Token」闭环，同时保持个人干净版权（避免 AGPL-3.0 协议对未来商业化/工具站的限制）。
+- **Explicitly Rejected Alternatives**:
+  - 直接二次打包 `guizang-social-card-skill`：受 AGPL-3.0 协议传染限制且缺少参考图提取 Token 能力。
+  - 依赖 Satori 作为主力引擎：Satori 需手动传字体 Buffer 且内联高亮会导致 `lineClamp` 失效，个人 Mac 工作流下 Playwright 的中文排版与 DOM 质检闭环更稳。
