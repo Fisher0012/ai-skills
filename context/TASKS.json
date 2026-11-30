@@ -28,15 +28,24 @@
   },
   {
     "id": "SKILL-004",
-    "title": "设计并沉淀自研 Design-System-Driven 图文技能 editorial-card-studio（含参考图提色、4 主题、5 母版、CJK 护栏与 Playwright DOM 质检）",
+    "title": "设计并沉淀自研 Design-System-Driven 图文技能 editorial-card-studio（含参考图提色、5 主题、5 母版、CJK 护栏与视觉自检）",
     "priority": "P0",
     "status": "done",
     "acceptance_criteria": "完成多文件技能目录与使用手册，extract_palette.py 实测通过，安装到 Gemini 全局技能库并通过 context_guard.py 推送至 main。",
     "verified_at": "2026-11-30T13:13:00+09:00",
-    "commit_sha": "pending-push"
+    "commit_sha": "61b01bc"
   },
   {
     "id": "SKILL-005",
+    "title": "完成 editorial-card-studio 6 轮实战视觉压测并将 v1.1 经验（双轨高定封面、暖纸三色主题、避头标点、暗色细线）沉淀至 Git 仓库",
+    "priority": "P0",
+    "status": "done",
+    "acceptance_criteria": "通过 3:4 暖纸轮播、midnight-slate 一键换肤、1:1 极简金句、editorial-paper 插画封面、瑞士粗野主义海报与克莱因蓝拼贴封面实测，回写 SKILL.md v1.1 与 warm-editorial-tri.css，同步 Gemini 技能库并推送至 main。",
+    "verified_at": "2026-11-30T16:46:00+09:00",
+    "commit_sha": "pending-push"
+  },
+  {
+    "id": "SKILL-006",
     "title": "确认是否归档其余既有个人技能（如 idol-aesthetic-video-edit）并建立技能同步规范",
     "priority": "P1",
     "status": "todo",

@@ -9,11 +9,12 @@
 - `SKILL.md`：AI 执行的 5 步流水线（定调 → 拆卡 → 护栏 → 渲染过检 → 视觉自检）。
 - `references/design-system-and-cjk.md`：中文排版铁律（正文字号 ≥28px、行高 1.7–1.8、禁负字距/伪斜体、反 AI 味黑名单）。
 - `references/reference-to-tokens.md`：参考图/参考网页 → `DESIGN.md` + `tokens.css` 逆向提取规范。
-- `assets/themes/`：4 套开箱即用的高审美主题令牌：
+- `assets/themes/`：5 套经过实战视觉验收的高审美主题令牌：
   - `editorial-paper.css`（报刊纸质社论风）
   - `swiss-ink.css`（瑞士网格冷峻风）
   - `midnight-slate.css`（深岩极客暗色风）
   - `gallery-minimal.css`（画廊极简风）
+  - `warm-editorial-tri.css`（暖纸三色手绘弧线风，适合小红书干货轮播）
 - `assets/templates/deck-shell.html`：支持 5 种母版（`cover` / `insight` / `checklist` / `comparison` / `split-visual`）× 3 种画幅（`3:4` / `16:9` / `1:1`）的自适应渲染母版。
 - `scripts/extract_palette.py`：Python + Pillow 确定性参考图测色与 WCAG AA 对比度计算脚本。
 - `scripts/render_cards.mjs`：Playwright 2x 高清渲染器 + 6 规则 DOM 质检脚本（溢出、边沿裁切、最小字号、坏图、中文负字距告警、空卡拦截）。

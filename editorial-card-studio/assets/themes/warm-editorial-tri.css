@@ -1,0 +1,38 @@
+/* Theme: Warm Editorial Tri — 暖纸三色手绘弧线风（适合小红书/社媒干货轮播与工具拆解） */
+:root {
+  --bg-canvas: #F8F6F0;
+  --bg-surface: #FFFFFF;
+  --bg-panel: #EFECE4;
+  --bg-dark-callout: #1A1917;
+
+  --ink-primary: #181715;
+  --ink-secondary: #43403B;
+  --ink-muted: #6C6861;
+  --ink-on-dark: #F8F7F3;
+  --ink-mint: #9CE0BE;
+
+  --accent: #1E4DD8;          /* Cobalt Blue: primary pill, curved underline, step numbers */
+  --accent-warm: #C45A1A;     /* Terracotta Orange: input card bar, keyword highlights */
+  --accent-green: #2F684E;    /* Forest Green: takeaway pill, QA status, confirm chips */
+  --accent-soft: rgba(30, 77, 216, 0.08);
+  --border-subtle: #DCD9D0;
+
+  --font-display: "Hiragino Sans GB", "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-body: "Hiragino Sans GB", "PingFang SC", "Noto Sans SC", sans-serif;
+
+  --fs-cover: 86px;
+  --fs-h2: 50px;
+  --fs-body: 28px;
+  --fs-meta: 24px;
+
+  --lh-cover: 1.18;
+  --lh-h2: 1.35;
+  --lh-body: 1.72;
+
+  --pad-x: 76px;
+  --pad-y: 66px;
+  --gap-section: 36px;
+  --gap-item: 22px;
+  --radius-card: 22px;
+  --border-w: 1.5px;
+}

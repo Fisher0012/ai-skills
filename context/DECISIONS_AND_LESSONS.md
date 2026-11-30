@@ -51,3 +51,17 @@
 - **Explicitly Rejected Alternatives**:
   - 直接二次打包 `guizang-social-card-skill`：受 AGPL-3.0 协议传染限制且缺少参考图提取 Token 能力。
   - 依赖 Satori 作为主力引擎：Satori 需手动传字体 Buffer 且内联高亮会导致 `lineClamp` 失效，个人 Mac 工作流下 Playwright 的中文排版与 DOM 质检闭环更稳。
+
+## ADR-005 & Reflexion-001: `editorial-card-studio` v1.1 双轨制升级与 4 条视觉自检红线（2026-11-30）
+
+- **Status**: Active
+- **Decision**:
+  1. 将 `editorial-card-studio` 升级为双轨制：**Track A（编程式 HTML/CSS/Pillow 多卡排版）**负责长中文轮播、对比表与一键换肤；**Track B（两阶段高定封面/海报合成）**先出严格无文字的 3D/拼贴/摄影主视觉，再叠加高对比度艺术指导排版，解决纯文字卡「安全但不够惊艳」的视觉上限问题。
+  2. 将实战验收通过的暖纸三色手绘弧线风格收编为第 5 套内置主题 `assets/themes/warm-editorial-tri.css`，并将本地测试图目录 `demos/` 加入 `.gitignore` 保持仓库轻量。
+- **Reflexion（实战目检暴露并已修复的 4 类问题）**:
+  - **中英文混排拆词**：`tokens.css` 曾被按字符拆成 `token` + `s.css` → 已改为英文/代码 token 整体断词规则。
+  - **中文避头标点违例**：1:1 金句卡正文次行行首出现逗号 → 已写入 `design-system-and-cjk.md` 强制避头标点。
+  - **中文粗体过度描边发糊**：人工描边 `>0.5px` 导致密笔画汉字糊成一团 → 锁死 ≤0.5px 或直接使用原生 `Hiragino Sans GB W6`。
+  - **暗色模式细线过亮**：Pillow 直接绘 RGBA 细线导致暗底边框发白 → 改用预混合深灰 RGB（`#303640`）。
+- **Explicitly Rejected Alternatives**:
+  - 将 `demos/` 下十几张测试 PNG 一并提交进 Git 仓库：徒增仓库体积，改为本地保留、`demos/` 写入 `.gitignore`。

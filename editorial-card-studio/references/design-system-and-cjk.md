@@ -15,7 +15,9 @@ Chinese characters are full-width square glyphs with high visual density. Applyi
   - **Card Heading (`h2`)**: `line-height: 1.32` to `1.42`, `letter-spacing: 0`.
   - **Body Copy & Lists**: `line-height: 1.70` to `1.82`, `letter-spacing: 0.01em`.
   - **Punctuation & Wrapping**: Apply `line-break: strict; word-break: normal; overflow-wrap: break-word;` and avoid orphan single-character lines at the end of headings.
-- **No Fake Italics**: Never apply `font-style: italic` to Chinese body or heading text (synthesized slant degrades stroke quality). Use weight contrast, accent color, or subtle underline highlights instead.
+- **No Fake Italics or Heavy Synthetic Stroke Inflation**: Never apply `font-style: italic` to Chinese text, and avoid synthetic outline thickening `> 0.5px` on dense Chinese glyphs (causes muddy, clogged strokes). Rely on native bold weights (`Hiragino Sans GB W6`, `PingFang SC Semibold`, `Noto Sans SC Bold`).
+- **Strict CJK Punctuation & Mixed-Token Wrapping**: Never allow closing/pause punctuation (`，。！？；：、）》」』】`) to start a new line (避头标点), and keep ASCII/code tokens (such as `tokens.css` or `AGENTS.md`) unbroken across lines.
+- **Dark-Mode Hairline Discipline**: On dark canvases (`#121417` / `#1B1F24`), use pre-blended muted slate hairlines (`#303640`) and low-saturation accent dividers rather than bright white outlines.
 - **Readable Floor on 1080px-Wide Canvas (3:4 Mobile)**:
   - Body text must stay `>= 28px` (minimum hard floor `24px` for secondary captions/footers).
   - If content does not fit at `>= 28px`, cut words or split into 2 cards — never shrink text to cram it in.
