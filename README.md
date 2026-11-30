@@ -15,6 +15,10 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 - [`save`](save/SKILL.md)：窗口封箱时高保真压缩状态、运行防呆校验并通过 `LocalGitHubQueue` 推送检查点。
 - **安装与使用手册**：[`docs/CONTEXT-GOVERNANCE-GUIDE.md`](docs/CONTEXT-GOVERNANCE-GUIDE.md)
 
+### 3. Google DemoLab 官方精选技能（外部引入，Apache-2.0）
+- [`deep-research`](deep-research/SKILL.md)：21 行极简多 Agent 并行深度调研指南（3–5 路子 Agent、单路 8–12 次搜索预算、防拖尾卡死、一手信源与 `Unresolved` 未决段）。来源：[google-gemini/demolab](https://github.com/google-gemini/demolab/blob/main/skills/deep-research/SKILL.md)。
+- [`gemini-frontend-design`](gemini-frontend-design/SKILL.md)：245 行面向 Gemini 4 审美纠偏的反 AI 味前端设计规范（首屏形态、色彩字体约束、反模式清单与桌面/移动端实图自检；建议仅装在跑 Gemini 模型的 Antigravity 中）。来源：[google-gemini/demolab](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md)。
+
 ## 快速安装指南
 
 ### 方式 A：在 Gemini 中导入技能（推荐）

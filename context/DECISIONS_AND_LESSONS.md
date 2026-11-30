@@ -28,3 +28,15 @@
   - 按套件集中成独立手册更便于解释多技能组合工作流（如 `reframe -> sharpen`、`resume -> 盘中治理 -> save`）。
 - **Explicitly Rejected Alternatives**:
   - 把安装教程和示例直接写进每个 `SKILL.md`：会显著膨胀运行时上下文，且同一套件内的多技能会出现重复说明。
+
+## ADR-003: 引入外部 DemoLab 技能并按模型特性分级安装（2026-11-30）
+
+- **Status**: Active
+- **Decision**:
+  1. 将 `google-gemini/demolab` 的 `deep-research` 与 `gemini-frontend-design` 完整归档至本仓库（保留 Apache-2.0 协议与上游来源链接）。
+  2. `deep-research`（21 行，模型中立）安装至 Gemini 全局，并开放给 Antigravity 与 BOT 通用安装。
+  3. `gemini-frontend-design`（245 行，专治 Gemini 4 审美惯性）不装入通用 `~/.agents/skills/`，仅建议装在跑 Gemini 模型的 Antigravity / BOT 专属技能目录。
+- **Rationale**:
+  - 统一由 `Fisher0012/ai-skills` 作为唯一资产库维护，避免多端版本漂移；按模型特性隔离前端设计技能可避免对 Claude/Codex 等非 Gemini 模型产生过度纠偏与上下文膨胀。
+- **Explicitly Rejected Alternatives**:
+  - 将两个技能无差别装入 `~/.agents/skills/` 通用目录：会导致非 Gemini 模型的每次前端任务加载 15.6 KB 针对性规则，性价比低。

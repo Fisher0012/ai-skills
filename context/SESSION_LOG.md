@@ -2,6 +2,11 @@
 
 倒序记录（最新在最前），上限 200 行 / 15 条；超出时归档至 `context/archive/SESSION_LOG_YYYY-MM.md`。
 
+## 2026-11-30 11:44 +09:00 [Gemini]
+- **Summary**: 从 `google-gemini/demolab` 引入 `deep-research` 与 `gemini-frontend-design` 归档至本仓库（保留 Apache-2.0 来源元数据），将 `deep-research` 安装到 Gemini 全局技能库，记录 ADR-003，校验并推送至 GitHub。
+- **Files Touched**: `deep-research/SKILL.md`, `gemini-frontend-design/SKILL.md`, `README.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`
+- **Handoff**: 两个 DemoLab 技能已入库且 `deep-research` 已在 Gemini 全局生效；用户将按独立提示词在 Antigravity 与 BOT 侧完成安装。
+
 ## 2026-11-29 23:12 +09:00 [Gemini]
 - **Summary**: 检查现有两套技能文档，确认 `SKILL.md` 仅含给 AI 看的触发/步骤规则，缺少面向人的安装步骤与套件协同使用手册；新增 `docs/RS-GUIDE.md` 与 `docs/CONTEXT-GOVERNANCE-GUIDE.md`，并在 `README.md` 补充快速安装指南与场景速查表，记录 ADR-002 后校验推送。
 - **Files Touched**: `README.md`, `docs/RS-GUIDE.md`, `docs/CONTEXT-GOVERNANCE-GUIDE.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`

@@ -5,15 +5,17 @@
 - **Repository**: `https://github.com/Fisher0012/ai-skills` (private, `main`)
 - **Local Path**: `/Users/donnie/Desktop/AI-Skills`
 
-## 当前已入库技能（5 个）与配套手册
+## 当前已入库技能（7 个）与配套手册
 
-| 套件 | 技能名 | 入口文件 | 面向人的安装与使用手册 |
+| 套件 | 技能名 | 入口文件 | 面向人的安装与使用手册 / 说明 |
 | :--- | :--- | :--- | :--- |
 | RS 套件 | `reframe` | `reframe/SKILL.md` | `docs/RS-GUIDE.md` |
 | RS 套件 | `sharpen` | `sharpen/SKILL.md` | `docs/RS-GUIDE.md` |
 | 全局上下文管理 | `git-project-governance` | `git-project-governance/SKILL.md` + `scripts/context_guard.py` | `docs/CONTEXT-GOVERNANCE-GUIDE.md` |
 | 全局上下文管理 | `resume` | `resume/SKILL.md` | `docs/CONTEXT-GOVERNANCE-GUIDE.md` |
 | 全局上下文管理 | `save` | `save/SKILL.md` | `docs/CONTEXT-GOVERNANCE-GUIDE.md` |
+| Google DemoLab | `deep-research` | `deep-research/SKILL.md` | 已同步安装至 Gemini 全局；Antigravity / BOT 通用 |
+| Google DemoLab | `gemini-frontend-design` | `gemini-frontend-design/SKILL.md` | 仅建议装在跑 Gemini 的 Antigravity / BOT 专属目录 |
 
 ## 工具分工
 
