@@ -2,6 +2,11 @@
 
 倒序记录（最新在最前），上限 200 行 / 15 条；超出时归档至 `context/archive/SESSION_LOG_YYYY-MM.md`。
 
+## 2026-12-03 19:42 +09:00 [Gemini]
+- **Summary**: 调研开源对抗审查与事前验尸技能后，结合用户 5 项明确拍板（两阶段交互、双档位、只读诊断+决策清单、仅审已成型方案、`/audit` 快捷指令），设计并落地通用项目对抗审查技能 `adversarial-audit`（`SKILL.md` + `docs/ADVERSARIAL-AUDIT-GUIDE.md`），同步安装至 Gemini 全局技能库，记录 ADR-006 并推送至 GitHub。
+- **Files Touched**: `adversarial-audit/SKILL.md`, `docs/ADVERSARIAL-AUDIT-GUIDE.md`, `README.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`
+- **Handoff**: 任意新窗口直接输入 `/audit`（标准快审）或 `/audit deep`（4 路子 Agent 红队深审）+ 已成型项目方案即可触发。
+
 ## 2026-11-30 17:00 +09:00 [Gemini]
 - **Summary**: 为 `editorial-card-studio` 绑定快捷触发口令 `/ed`，同步更新 Gemini 全局技能库、仓库 `SKILL.md` 与 `README.md` 速查表。
 - **Files Touched**: `editorial-card-studio/SKILL.md`, `README.md`, `context/SESSION_LOG.md`

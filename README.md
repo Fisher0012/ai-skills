@@ -23,6 +23,10 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 - [`editorial-card-studio`](editorial-card-studio/SKILL.md)：面向个人多项目内容生产的双轨图文技能（Track A：编程式多卡排版 + Track B：两阶段高定封面/海报合成）。支持参考图逆向提色与 `DESIGN.md` / `tokens.css` 风格微调、5 套实战验证主题（含 `warm-editorial-tri` 暖纸三色手绘弧线风）、5 种模块化网格母版 × 3 种画幅（`3:4` / `16:9` / `1:1`）、严格中文 CJK 排版与避头标点护栏，以及 DOM 质检与视觉自检闭环。
 - **安装与使用手册**：[`docs/EDITORIAL-CARD-STUDIO-GUIDE.md`](docs/EDITORIAL-CARD-STUDIO-GUIDE.md)
 
+### 5. 自研通用项目对抗审查技能（`/audit`）
+- [`adversarial-audit`](adversarial-audit/SKILL.md)：跨行业、跨类型的通用项目方案对抗审查技能（商业/非商业、简单/复杂通用）。采用「两阶段交互（Stage 1 先用 3–5 个犀利问题对齐真实意图与双方共同盲区 -> Stage 2 输出只读对抗诊断报告 + 拍板决策清单）」+「双档位（`/audit` 单脑多视角快审、`/audit deep` 4 路独立子 Agent 红队互搏 + 主裁判定级）」，内置 Tiger/Elephant 风险分级、过度设计砍项与最小证伪验证门禁。
+- **安装与使用手册**：[`docs/ADVERSARIAL-AUDIT-GUIDE.md`](docs/ADVERSARIAL-AUDIT-GUIDE.md)
+
 ## 快速安装指南
 
 ### 方式 A：在 Gemini 中导入技能（推荐）
@@ -43,6 +47,7 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 | 开新窗口或切工具继续做旧项目 | `/resume <项目或仓库名>` | 自动拉取最新 Git 状态，返回 ≤ 5 行对齐简报 |
 | 准备关窗口或切换工具前保存进度 | `/save` 或 `封箱` | 压缩上下文、跑防呆校验并推送检查点，返回 Commit SHA |
 | 做小红书图文、高定封面或参考图换肤 | `/ed` + 大白话需求 / 参考图 | 立即触发 `editorial-card-studio` 走双轨出图与视觉自检 |
+| 已有成型项目方案，上线前做对抗审查与扫盲区 | `/audit` 或 `/audit deep` + 方案 | 先用 3–5 个问题对齐意图与盲区，再输出只读诊断报告 + 拍板决策清单 |
 
 ## 日常维护约定
 

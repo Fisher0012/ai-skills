@@ -65,3 +65,17 @@
   - **暗色模式细线过亮**：Pillow 直接绘 RGBA 细线导致暗底边框发白 → 改用预混合深灰 RGB（`#303640`）。
 - **Explicitly Rejected Alternatives**:
   - 将 `demos/` 下十几张测试 PNG 一并提交进 Git 仓库：徒增仓库体积，改为本地保留、`demos/` 写入 `.gitignore`。
+
+## ADR-006: 自研跨领域通用项目对抗审查技能 `adversarial-audit`（2026-12-03）
+
+- **Status**: Active
+- **Decision**:
+  1. 自建 `adversarial-audit/SKILL.md`（快捷触发 `/audit` 与 `/audit deep`），定位为「已成型项目方案的上线前对抗审查官」，与 `/reframe`、`/sharpen` 形成清晰的开局流水线边界。
+  2. 采用**两阶段交互**：Stage 1 先做 1–2 句 Mirror Check（反照原方案实际在优化什么）并用 3–5 个犀利问题对齐真实意图与双方共同盲区；Stage 2 再基于对齐后的前提做深度审查。
+  3. 采用**双档位执行**：默认 `/audit` 在当前上下文跑 4 个对立视角快审；重大项目用 `/audit deep` 拉起 4 个独立子 Agent 背靠背审查后由主裁判去重定级。
+  4. 强制**严格只读交付**：只输出 6 段式「对抗诊断报告 + 拍板决策清单（D1–D6）」，不自动改写原方案文件；引入 Tiger/Elephant/P1 分级与最小证伪验证门禁表，过滤无证据的 Paper Tigers。
+- **Rationale**:
+  - 开源对抗审查技能（如 `adversarial-review`、`agent-review-panel`）多偏纯软件工程且直接一步输出挑刺，无法解决用户与起草 Agent 之间的「双向意图偏差与共同盲区」痛点。
+- **Explicitly Rejected Alternatives**:
+  - 直接搬运开源 `the-fool` 或 `agent-review-panel`：前者缺少两阶段意图对齐与决策闭环，后者偏重代码审查且默认多 Agent 过重，不适合跨行业高频日常使用。
+  - 在审查末尾顺手重写完整 V2 方案：容易在用户尚未拍板前擅自改偏方向，改为输出二选一/A-B 决策清单，由用户拍板后再交回原 Agent 改稿。
