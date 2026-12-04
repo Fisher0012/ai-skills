@@ -27,6 +27,10 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 - [`adversarial-audit`](adversarial-audit/SKILL.md)：跨行业、跨类型的通用项目方案对抗审查技能（商业/非商业、简单/复杂通用）。采用「两阶段交互（Stage 1 先用 3–5 个犀利问题对齐真实意图与双方共同盲区 -> Stage 2 输出只读对抗诊断报告 + 拍板决策清单）」+「双档位（`/audit` 单脑多视角快审、`/audit deep` 4 路独立子 Agent 红队互搏 + 主裁判定级）」，内置 Tiger/Elephant 风险分级、过度设计砍项与最小证伪验证门禁。
 - **安装与使用手册**：[`docs/ADVERSARIAL-AUDIT-GUIDE.md`](docs/ADVERSARIAL-AUDIT-GUIDE.md)
 
+### 6. 自研跨端闭环测试技能（`/test`）
+- [`product-qa-loop`](product-qa-loop/SKILL.md)：面向 Web、微信小程序、手机 App 与 API/CLI 的通用闭环测试技能。默认省心闭环模式（`/test`）：8 维基础质量矩阵 + 平台专项排雷 + 自动修复 P0/P1 + 强制复测与冒烟回归（最多 2 轮封顶）+ 历史踩坑记忆 + 3 分钟人工/真机抽检清单；支持 `/test report` 只读报告模式。
+- **安装与使用手册**：[`docs/PRODUCT-QA-LOOP-GUIDE.md`](docs/PRODUCT-QA-LOOP-GUIDE.md)
+
 ## 快速安装指南
 
 ### 方式 A：在 Gemini 中导入技能（推荐）
@@ -48,6 +52,7 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 | 准备关窗口或切换工具前保存进度 | `/save` 或 `封箱` | 压缩上下文、跑防呆校验并推送检查点，返回 Commit SHA |
 | 做小红书图文、高定封面或参考图换肤 | `/ed` + 大白话需求 / 参考图 | 立即触发 `editorial-card-studio` 走双轨出图与视觉自检 |
 | 已有成型项目方案，上线前做对抗审查与扫盲区 | `/audit` 或 `/audit deep` + 方案 | 先用 3–5 个问题对齐意图与盲区，再输出只读诊断报告 + 拍板决策清单 |
+| 产品迭代完一版，全面排雷并自动修完复测 | `/test`（或 `/test report`） | 8 维基础质量 + 平台适配闭环测试（最多 2 轮），交干净版本与 3 分钟抽检清单 |
 
 ## 日常维护约定
 

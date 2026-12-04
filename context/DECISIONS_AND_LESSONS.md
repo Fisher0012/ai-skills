@@ -79,3 +79,16 @@
 - **Explicitly Rejected Alternatives**:
   - 直接搬运开源 `the-fool` 或 `agent-review-panel`：前者缺少两阶段意图对齐与决策闭环，后者偏重代码审查且默认多 Agent 过重，不适合跨行业高频日常使用。
   - 在审查末尾顺手重写完整 V2 方案：容易在用户尚未拍板前擅自改偏方向，改为输出二选一/A-B 决策清单，由用户拍板后再交回原 Agent 改稿。
+
+## ADR-007: 自研跨端通用闭环测试技能 `product-qa-loop`（2026-12-04）
+
+- **Status**: Active
+- **Decision**:
+  1. 自建 `product-qa-loop/SKILL.md`（主触发 `/test`，只读模式 `/test report`），采用「底线锁死（8 维基础质量 + 无证据不通过标签）+ 手段放开（探索性挑刺 + 按平台动态适配）」架构。
+  2. 默认走用户拍板的「省心闭环模式」：Full Pass -> 自动修 P0/P1 -> 定向复测 + 冒烟回归，强制 **2 轮封顶断路器** 防无限空转，并沉淀 `qa-regression.md` 历史踩坑记忆。
+  3. 针对微信小程序等封闭生态内置专属排雷清单（`onLoad/onShow`、`setData`、`hideLoading` 泄漏、胶囊/安全区遮挡、授权拒绝等），严禁拿静态代码脑补冒充实测，输出 ≤5 条「3 分钟人工/真机抽检清单」。
+- **Rationale**:
+  - 开源测试技能（如 `anthropics/skills/webapp-testing`）多绑定单一 Web Playwright 栈，缺少跨端（尤其是微信小程序）适配、缺少「修完强制复测+冒烟回归」的闭环防线与历史回归记忆。
+- **Explicitly Rejected Alternatives**:
+  - 把 Skill 写成几百条死板 Checklist：会限制大模型探索性测试能力，且换到小程序/App 场景直接失效。
+  - 允许无上限自动修 Bug：容易在环境或设计根因上无限循环浪费时间，改为 2 轮封顶后直接升级上报。

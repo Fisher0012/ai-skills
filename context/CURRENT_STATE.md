@@ -1,11 +1,11 @@
 # CURRENT_STATE.md
 
-- **Last Updated**: 2026-12-03 19:42 +09:00
+- **Last Updated**: 2026-12-04 21:45 +09:00
 - **Active Stage Gate**: Stage 2 — 持续迭代与个人高频核心技能沉淀
 - **Repository**: `https://github.com/Fisher0012/ai-skills` (private, `main`)
 - **Local Path**: `/Users/donnie/Desktop/AI-Skills`
 
-## 当前已入库技能（9 个）与配套手册
+## 当前已入库技能（10 个）与配套手册
 
 | 套件 | 技能名 | 入口文件 | 面向人的安装与使用手册 / 说明 |
 | :--- | :--- | :--- | :--- |
@@ -18,6 +18,7 @@
 | Google DemoLab | `gemini-frontend-design` | `gemini-frontend-design/SKILL.md` | 仅建议装在跑 Gemini 的 Antigravity / BOT 专属目录 |
 | 自研图文系统 | `editorial-card-studio` | `editorial-card-studio/SKILL.md` + `scripts/` + `assets/` | `docs/EDITORIAL-CARD-STUDIO-GUIDE.md` |
 | 自研对抗审查 | `adversarial-audit` | `adversarial-audit/SKILL.md` | `docs/ADVERSARIAL-AUDIT-GUIDE.md`（`/audit` & `/audit deep`） |
+| 自研闭环测试 | `product-qa-loop` | `product-qa-loop/SKILL.md` | `docs/PRODUCT-QA-LOOP-GUIDE.md`（`/test` & `/test report`） |
 
 ## 工具分工
 

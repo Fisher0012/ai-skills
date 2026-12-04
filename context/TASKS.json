@@ -60,6 +60,15 @@
     "status": "done",
     "acceptance_criteria": "完成两阶段交互+双档位只读诊断规范的 adversarial-audit/SKILL.md 与 docs/ADVERSARIAL-AUDIT-GUIDE.md，安装至 Gemini 全局并通过 context_guard.py 推送至 main。",
     "verified_at": "2026-12-03T19:42:00+09:00",
+    "commit_sha": "a9ecc92"
+  },
+  {
+    "id": "SKILL-008",
+    "title": "设计并入库跨端通用闭环测试技能 product-qa-loop（/test 与 /test report）",
+    "priority": "P0",
+    "status": "done",
+    "acceptance_criteria": "完成 8 维基础质量底线 + Web/微信小程序/App/API 平台适配 + 最多 2 轮自动修复复测闭环的 product-qa-loop/SKILL.md 与 docs/PRODUCT-QA-LOOP-GUIDE.md，同步至 Gemini 全局并通过 context_guard.py 推送至 main。",
+    "verified_at": "2026-12-04T21:45:00+09:00",
     "commit_sha": "pending-push"
   }
 ]

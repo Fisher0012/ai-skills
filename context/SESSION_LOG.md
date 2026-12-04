@@ -2,6 +2,11 @@
 
 倒序记录（最新在最前），上限 200 行 / 15 条；超出时归档至 `context/archive/SESSION_LOG_YYYY-MM.md`。
 
+## 2026-12-04 21:45 +09:00 [Gemini]
+- **Summary**: 调研开源 QA/探索性测试技能与微信小程序 `miniprogram-automator` 文档后，按用户拍板的「省心闭环模式 + `/test` 快捷口令」设计并落地跨端通用测试技能 `product-qa-loop`（8 维基础质量底线 + Web/微信小程序/App/API 平台适配 + 最多 2 轮自动修并复测回归 + 历史踩坑记忆 + 3 分钟真机抽检清单），同步安装至 Gemini 全局并推送至 GitHub。
+- **Files Touched**: `product-qa-loop/SKILL.md`, `docs/PRODUCT-QA-LOOP-GUIDE.md`, `README.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`
+- **Handoff**: 任意 Gemini 项目窗口在产品迭代后直接回复 `/test` 即可走完测试-修复-复测闭环；需只读报告时回复 `/test report`。
+
 ## 2026-12-03 19:42 +09:00 [Gemini]
 - **Summary**: 调研开源对抗审查与事前验尸技能后，结合用户 5 项明确拍板（两阶段交互、双档位、只读诊断+决策清单、仅审已成型方案、`/audit` 快捷指令），设计并落地通用项目对抗审查技能 `adversarial-audit`（`SKILL.md` + `docs/ADVERSARIAL-AUDIT-GUIDE.md`），同步安装至 Gemini 全局技能库，记录 ADR-006 并推送至 GitHub。
 - **Files Touched**: `adversarial-audit/SKILL.md`, `docs/ADVERSARIAL-AUDIT-GUIDE.md`, `README.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`
