@@ -79,5 +79,14 @@
     "acceptance_criteria": "完成多文件目录（SKILL.md + inspect_video.py + craft-and-translation-matrix.md）与使用手册，inspect_video.py 冒烟实测通过，安装至 Gemini 全局并通过 context_guard.py 推送至 main。",
     "verified_at": "2026-12-07T12:30:00+09:00",
     "commit_sha": "b9ba978"
+  },
+  {
+    "id": "SKILL-010",
+    "title": "设计并入库小红书图文笔记全检与闭环精修技能 xhs-note-qa（/xhs、/xhs report、/xhs review）",
+    "priority": "P0",
+    "status": "done",
+    "acceptance_criteria": "完成多文件目录（SKILL.md + audit_xhs_note.py + xhs-qa-rubric.md）与 docs/XHS-NOTE-QA-GUIDE.md，audit_xhs_note.py 正反用例冒烟实测通过，安装至 Gemini 全局并通过 context_guard.py 推送至 main。",
+    "verified_at": "2026-12-07T16:50:00+08:00",
+    "commit_sha": null
   }
 ]

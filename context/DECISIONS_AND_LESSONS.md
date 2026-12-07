@@ -120,3 +120,15 @@
   - Gemini 桌面沙盒拦截本机 Chrome 启动权限，无法看到实际渲染帧；在沙盒中盲写几百行 Remotion 再跨工具交接，既增加链路复杂度又限制接盘模型自由发挥。
 - **Explicitly Rejected Alternatives**:
   - 由 Gemini 沙盒盲写完整 Remotion 代码推 GitHub 后再让 Antigravity 半路接盘调优：链路繁琐且容易引入未经实测的二手包袱。
+
+## ADR-010: 自研小红书图文全检与闭环精修技能 `xhs-note-qa`（2026-12-07）
+
+- **Status**: Active
+- **Decision**:
+  1. 自建多文件技能 `xhs-note-qa/`（主触发 `/xhs`，辅以 `/xhs report` 只读报告与 `/xhs review` 发后数据复盘），与既有 `editorial-card-studio`（`/ed`）形成「生产 → 体检精修」分工边界。
+  2. 采用「零依赖确定性预检脚本 `scripts/audit_xhs_note.py`（20 字标题/正文/标签/3:4 分辨率与一致性/高危违禁与引流词/AI 味高频词）+ 逐页多模态看图三维度深检（视觉与信息流缩略图与 UI 安全区、文案点击欲与搜索 SEO、合规与事实口径）+ 闭环直接修文案并改代码重渲复检（2 轮熔断 + 好页防倒退锁 `Card Lock`）+ 项目级 `xhs-qa-rules.md` 错题本沉淀」架构。
+- **Rationale**:
+  - 开源方案要么耦合于重型工作台（如 `ZJU-REAL/Easel`），要么只审纯文本不审实际渲染图（如 `Harzva/xhs-skill-suite`、`coinluu/xhs-topic-strategist-skill`），无法覆盖代码批量出图项目最繁琐的「视觉排版 + 文案流量 + 合规口径」联合闭环纠错需求。
+- **Explicitly Rejected Alternatives**:
+  - 直接搬运重型社媒工作台或单点广告法违禁词 API：环境耦合重且无法逐页看图查错字/溢出/安全区或直接改代码重渲。
+  - 将小红书运营体检规则全部塞进 `editorial-card-studio`：会膨胀 `/ed` 的上下文并混淆「视觉设计生产」与「平台流量/合规/发后复盘」职责。

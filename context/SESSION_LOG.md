@@ -2,6 +2,11 @@
 
 倒序记录（最新在最前），上限 200 行 / 15 条；超出时归档至 `context/archive/SESSION_LOG_YYYY-MM.md`。
 
+## 2026-12-07 16:50 +08:00 [Gemini]
+- **Summary**: 调研 GitHub 小红书图文相关开源技能（`ZJU-REAL/Easel`、`Harzva/xhs-skill-suite`、`coinluu/xhs-topic-strategist-skill`、`chinese-seo-compliance`）并对齐用户 3 项核心需求后，自研落地小红书图文全检与闭环精修技能 `xhs-note-qa`（`/xhs` / `/xhs report` / `/xhs review`），含零依赖预检脚本 `audit_xhs_note.py`（正反用例冒烟实测通过）、`xhs-qa-rubric.md` 与 `docs/XHS-NOTE-QA-GUIDE.md`，记录 ADR-010 并双端同步至 Gemini 全局技能库与 GitHub。
+- **Files Touched**: `xhs-note-qa/SKILL.md`, `xhs-note-qa/scripts/audit_xhs_note.py`, `xhs-note-qa/references/xhs-qa-rubric.md`, `docs/XHS-NOTE-QA-GUIDE.md`, `README.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`
+- **Handoff**: 任意小红书图文项目窗口直接输入 `/xhs` 即可一键走完「脚本初筛 + 逐页看图体检 + 改文案改代码重渲 + 复检」闭环；需只读报告用 `/xhs report`，发后复盘用 `/xhs review`。
+
 ## 2026-12-07 17:30 +09:00 [Gemini]
 - **Summary**: 执行 `/save` 封箱：汇总本窗口新增入库并同步至 Gemini 全局的 3 个自研高频技能（`adversarial-audit` `/audit` + 外部分享 ZIP 包、`product-qa-loop` `/test`、`programmatic-video-qa` `/vqa` v1.1 含 `Reflexion-002` Step-0 停机门禁），并沉淀 `ADR-009`（需本机 Chrome 渲染的 Remotion 视频工程直接由 Antigravity 从零端到端制作，避免 Gemini 沙盒盲写半成品交接）。
 - **Files Touched**: `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`

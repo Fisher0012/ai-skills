@@ -35,6 +35,10 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 - [`programmatic-video-qa`](programmatic-video-qa/SKILL.md)：面向代码渲染推广视频 / 产品演示视频（Remotion、HTML/Canvas、Python+FFmpeg+TTS）的双模声画体检与闭环优化技能。支持拍前样片拆骨立规矩（`/vqa spec`）与拍后声画体检自动返修重渲（`/vqa`，内置 `inspect_video.py` 响度/静音/抽帧检测、修补 vs 重构骨架门禁、大白话反馈翻译器、好镜头防倒退锁 `Scene Lock`、2 轮上限熔断与换件升级、以及 `/vqa lock` 母版 DNA 固化）。
 - **安装与使用手册**：[`docs/PROGRAMMATIC-VIDEO-QA-GUIDE.md`](docs/PROGRAMMATIC-VIDEO-QA-GUIDE.md)
 
+### 8. 自研小红书图文笔记全检与闭环精修技能（`/xhs`）
+- [`xhs-note-qa`](xhs-note-qa/SKILL.md)：面向小红书代码/HTML/脚本批量出图项目的图文全检与闭环精修技能（与 `/ed` 形成「生产 → 体检精修」衔接）。内置零依赖预检脚本 [`scripts/audit_xhs_note.py`](xhs-note-qa/scripts/audit_xhs_note.py)（标题 20 字/正文/标签/画幅分辨率/违禁词/AI 味初筛）+ 三大维度多模态逐页看图体检（视觉与版式安全区、文案点击欲与搜索 SEO、合规与口径一致），默认闭环直接修文案并改代码重渲复检（2 轮上限 + 好页防倒退锁 `Card Lock` + 项目级 `xhs-qa-rules.md` 错题本）；支持 `/xhs report` 只读报告与 `/xhs review` 发后数据复盘。
+- **安装与使用手册**：[`docs/XHS-NOTE-QA-GUIDE.md`](docs/XHS-NOTE-QA-GUIDE.md)
+
 ## 快速安装指南
 
 ### 方式 A：在 Gemini 中导入技能（推荐）
@@ -58,6 +62,7 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 | 已有成型项目方案，上线前做对抗审查与扫盲区 | `/audit` 或 `/audit deep` + 方案 | 先用 3–5 个问题对齐意图与盲区，再输出只读诊断报告 + 拍板决策清单 |
 | 产品迭代完一版，全面排雷并自动修完复测 | `/test`（或 `/test report`） | 8 维基础质量 + 平台适配闭环测试（最多 2 轮），交干净版本与 3 分钟抽检清单 |
 | 拍前拆解参考视频立规矩，或出片后声画体检自动返修 | `/vqa spec` 或 `/vqa` + 大白话感受 | 拍前输出硬性分镜规格书；拍后自动测声画、修代码重渲（带防倒退锁与换件熔断），满意后 `/vqa lock` 固化母版 |
+| 小红书图文发前全检纠错、自动修图改文案，或发后复盘 | `/xhs`（或 `/xhs report` / `/xhs review`） | 脚本初筛 + 逐页看图三维度体检，闭环修文案并改代码重渲复检（带防倒退锁与 `xhs-qa-rules.md` 错题本） |
 
 ## 日常维护约定
 

@@ -1,11 +1,11 @@
 # CURRENT_STATE.md
 
-- **Last Updated**: 2026-12-07 17:30 +09:00
-- **Active Stage Gate**: Stage 2 — 持续迭代与个人高频核心技能沉淀（本窗口已封箱）
+- **Last Updated**: 2026-12-07 16:50 +08:00
+- **Active Stage Gate**: Stage 2 — 持续迭代与个人高频核心技能沉淀
 - **Repository**: `https://github.com/Fisher0012/ai-skills` (private, `main`)
 - **Local Path**: `/Users/donnie/Desktop/AI-Skills`
 
-## 当前已入库技能（11 个）与配套手册
+## 当前已入库技能（12 个）与配套手册
 
 | 套件 | 技能名 | 入口文件 | 面向人的安装与使用手册 / 说明 |
 | :--- | :--- | :--- | :--- |
@@ -20,6 +20,7 @@
 | 自研对抗审查 | `adversarial-audit` | `adversarial-audit/SKILL.md` | `docs/ADVERSARIAL-AUDIT-GUIDE.md`（`/audit` & `/audit deep`） |
 | 自研闭环测试 | `product-qa-loop` | `product-qa-loop/SKILL.md` | `docs/PRODUCT-QA-LOOP-GUIDE.md`（`/test` & `/test report`） |
 | 自研视频体检 | `programmatic-video-qa` | `programmatic-video-qa/SKILL.md` + `scripts/` + `references/` | `docs/PROGRAMMATIC-VIDEO-QA-GUIDE.md`（`/vqa` v1.1） |
+| 自研小红书体检 | `xhs-note-qa` | `xhs-note-qa/SKILL.md` + `scripts/` + `references/` | `docs/XHS-NOTE-QA-GUIDE.md`（`/xhs` / `/xhs report` / `/xhs review`） |
 
 ## 工具分工（含 ADR-009 边界）
 
