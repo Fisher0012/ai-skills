@@ -2,6 +2,11 @@
 
 倒序记录（最新在最前），上限 200 行 / 15 条；超出时归档至 `context/archive/SESSION_LOG_YYYY-MM.md`。
 
+## 2026-12-07 12:30 +09:00 [Gemini]
+- **Summary**: 根据用户首轮实战翻车反馈（原窗口在残缺零件上硬凑动效与合成假音效导致成片极差），触发实时 `Reflexion-002`，将 `programmatic-video-qa` 升级至 **v1.1**：把「3 大零件检查（禁 Pillow 静态拼图退化、禁代码画假 UI 框、禁 FFmpeg 正弦波假音效与机械 TTS）」从第 3 层直接前置为 **Step 0 Fail-Closed 停机门禁**，同步更新 Gemini 全局技能并推送至 GitHub。
+- **Files Touched**: `programmatic-video-qa/SKILL.md`, `context/DECISIONS_AND_LESSONS.md`, `context/TASKS.json`, `context/SESSION_LOG.md`
+- **Handoff**: `/vqa` v1.1 已双端生效；若 Gemini 沙盒无法跑浏览器级渲染（Remotion/Playwright），立即生成工程落盘交由本机终端或 Antigravity 渲染，并强制接入真实 HTML/截图与真 WAV/高拟真 TTS。
+
 ## 2026-12-07 09:05 +09:00 [Gemini]
 - **Summary**: 逐帧对比用户 2 条参考样片与 2 条失败成片，结合开源调研（`claude-remotion-skill`、`video-explainer`、`remotion-video-director`），设计并落地 AI 编程视频全链路体检与返修技能 `programmatic-video-qa`（`/vqa` / `/vqa spec` / `/vqa report` / `/vqa lock`），内置 `inspect_video.py`（冒烟实测通过）、7 条反 PPT 红线、大白话翻译矩阵与 4 层多轮收敛机制（骨架重构门禁 + `Scene Lock` 防倒退 + 2 轮熔断换件 + 母版 DNA 锁库），双端同步至 Gemini 全局与 GitHub。
 - **Files Touched**: `programmatic-video-qa/SKILL.md`, `programmatic-video-qa/scripts/inspect_video.py`, `programmatic-video-qa/references/craft-and-translation-matrix.md`, `docs/PROGRAMMATIC-VIDEO-QA-GUIDE.md`, `README.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`

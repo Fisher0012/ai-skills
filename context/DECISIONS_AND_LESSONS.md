@@ -104,3 +104,9 @@
   - 现有开源视频技能（`claude-remotion-skill`、`video-explainer`、`remotion-video-director`）分别只覆盖纯动效曲线、自有引擎渲染或开拍前分镜，缺乏「参考样片拆骨 + 声画双模态体检 + 大白话反馈防倒退多轮收敛」的完整闭环。
 - **Explicitly Rejected Alternatives**:
   - 直接照搬软件 `/test` 的纯修补循环：遇到竖屏套娃横屏或机械裸播 TTS 时，单纯微调 CSS 字号跑十轮也达不到样片质感，必须引入骨架重排门禁与素材换件熔断。
+
+## Reflexion-002: `programmatic-video-qa` v1.1 将「三大零件检查」从第 3 层前置为 Step 0 硬停机门禁（2026-12-07）
+
+- **Status**: Active
+- **Root Cause**: v1.0 把「换零件（引擎受限退化为 Pillow 拼图、用代码画假界面框、用免费机械 TTS 与 FFmpeg 正弦波合成假音效）」放在第 3 层兜底，导致目标窗口 Agent 在底层零件残缺的沙盒里强行硬凑镜头推拉和音效，产出的成片反而比第一版更劣质。
+- **Fix**: 立即将 `programmatic-video-qa` 升级为 **v1.1**，把三大零件门禁（**Engine Gate** 禁 Pillow 静态拼图冒充动效、**Real UI Gate** 禁代码手绘假软件框、**Real Audio & SFX Gate** 禁 FFmpeg `sine`/`aevalsrc` 电子嘟嘟声冒充音效）前置为 **Step 0 Fail-Closed 硬门槛**；任一门禁不过立即停机报缺件或生成工程包交接 Antigravity，绝不强行凑合出片。

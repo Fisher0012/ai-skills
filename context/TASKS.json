@@ -77,7 +77,7 @@
     "priority": "P0",
     "status": "done",
     "acceptance_criteria": "完成多文件目录（SKILL.md + inspect_video.py + craft-and-translation-matrix.md）与使用手册，inspect_video.py 冒烟实测通过，安装至 Gemini 全局并通过 context_guard.py 推送至 main。",
-    "verified_at": "2026-12-07T09:05:00+09:00",
-    "commit_sha": "pending-push"
+    "verified_at": "2026-12-07T12:30:00+09:00",
+    "commit_sha": "1b130e7"
   }
 ]
