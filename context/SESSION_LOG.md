@@ -2,6 +2,11 @@
 
 倒序记录（最新在最前），上限 200 行 / 15 条；超出时归档至 `context/archive/SESSION_LOG_YYYY-MM.md`。
 
+## 2026-12-07 09:05 +09:00 [Gemini]
+- **Summary**: 逐帧对比用户 2 条参考样片与 2 条失败成片，结合开源调研（`claude-remotion-skill`、`video-explainer`、`remotion-video-director`），设计并落地 AI 编程视频全链路体检与返修技能 `programmatic-video-qa`（`/vqa` / `/vqa spec` / `/vqa report` / `/vqa lock`），内置 `inspect_video.py`（冒烟实测通过）、7 条反 PPT 红线、大白话翻译矩阵与 4 层多轮收敛机制（骨架重构门禁 + `Scene Lock` 防倒退 + 2 轮熔断换件 + 母版 DNA 锁库），双端同步至 Gemini 全局与 GitHub。
+- **Files Touched**: `programmatic-video-qa/SKILL.md`, `programmatic-video-qa/scripts/inspect_video.py`, `programmatic-video-qa/references/craft-and-translation-matrix.md`, `docs/PROGRAMMATIC-VIDEO-QA-GUIDE.md`, `README.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`
+- **Handoff**: 拍前丢参考样片用 `/vqa spec` 立分镜规矩；出片后直接用 `/vqa + 大白话感受` 闭环体检重渲；调出满意母版后用 `/vqa lock` 锁入项目复用。
+
 ## 2026-12-04 21:45 +09:00 [Gemini]
 - **Summary**: 调研开源 QA/探索性测试技能与微信小程序 `miniprogram-automator` 文档后，按用户拍板的「省心闭环模式 + `/test` 快捷口令」设计并落地跨端通用测试技能 `product-qa-loop`（8 维基础质量底线 + Web/微信小程序/App/API 平台适配 + 最多 2 轮自动修并复测回归 + 历史踩坑记忆 + 3 分钟真机抽检清单），同步安装至 Gemini 全局并推送至 GitHub。
 - **Files Touched**: `product-qa-loop/SKILL.md`, `docs/PRODUCT-QA-LOOP-GUIDE.md`, `README.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`

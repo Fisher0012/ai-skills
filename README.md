@@ -31,6 +31,10 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 - [`product-qa-loop`](product-qa-loop/SKILL.md)：面向 Web、微信小程序、手机 App 与 API/CLI 的通用闭环测试技能。默认省心闭环模式（`/test`）：8 维基础质量矩阵 + 平台专项排雷 + 自动修复 P0/P1 + 强制复测与冒烟回归（最多 2 轮封顶）+ 历史踩坑记忆 + 3 分钟人工/真机抽检清单；支持 `/test report` 只读报告模式。
 - **安装与使用手册**：[`docs/PRODUCT-QA-LOOP-GUIDE.md`](docs/PRODUCT-QA-LOOP-GUIDE.md)
 
+### 7. 自研 AI 编程视频全链路体检与返修技能（`/vqa`）
+- [`programmatic-video-qa`](programmatic-video-qa/SKILL.md)：面向代码渲染推广视频 / 产品演示视频（Remotion、HTML/Canvas、Python+FFmpeg+TTS）的双模声画体检与闭环优化技能。支持拍前样片拆骨立规矩（`/vqa spec`）与拍后声画体检自动返修重渲（`/vqa`，内置 `inspect_video.py` 响度/静音/抽帧检测、修补 vs 重构骨架门禁、大白话反馈翻译器、好镜头防倒退锁 `Scene Lock`、2 轮上限熔断与换件升级、以及 `/vqa lock` 母版 DNA 固化）。
+- **安装与使用手册**：[`docs/PROGRAMMATIC-VIDEO-QA-GUIDE.md`](docs/PROGRAMMATIC-VIDEO-QA-GUIDE.md)
+
 ## 快速安装指南
 
 ### 方式 A：在 Gemini 中导入技能（推荐）
@@ -53,6 +57,7 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 | 做小红书图文、高定封面或参考图换肤 | `/ed` + 大白话需求 / 参考图 | 立即触发 `editorial-card-studio` 走双轨出图与视觉自检 |
 | 已有成型项目方案，上线前做对抗审查与扫盲区 | `/audit` 或 `/audit deep` + 方案 | 先用 3–5 个问题对齐意图与盲区，再输出只读诊断报告 + 拍板决策清单 |
 | 产品迭代完一版，全面排雷并自动修完复测 | `/test`（或 `/test report`） | 8 维基础质量 + 平台适配闭环测试（最多 2 轮），交干净版本与 3 分钟抽检清单 |
+| 拍前拆解参考视频立规矩，或出片后声画体检自动返修 | `/vqa spec` 或 `/vqa` + 大白话感受 | 拍前输出硬性分镜规格书；拍后自动测声画、修代码重渲（带防倒退锁与换件熔断），满意后 `/vqa lock` 固化母版 |
 
 ## 日常维护约定
 

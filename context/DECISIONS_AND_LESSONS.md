@@ -92,3 +92,15 @@
 - **Explicitly Rejected Alternatives**:
   - 把 Skill 写成几百条死板 Checklist：会限制大模型探索性测试能力，且换到小程序/App 场景直接失效。
   - 允许无上限自动修 Bug：容易在环境或设计根因上无限循环浪费时间，改为 2 轮封顶后直接升级上报。
+
+## ADR-008: 自研 AI 编程视频声画体检与多轮收敛技能 `programmatic-video-qa`（2026-12-06）
+
+- **Status**: Active
+- **Decision**:
+  1. 自建多文件技能 `programmatic-video-qa/`（主触发 `/vqa`，辅以拍前立规矩 `/vqa spec`、只读工单 `/vqa report`、母版锁库 `/vqa lock`），专治代码渲染视频（Remotion / HTML+Canvas / Python+FFmpeg+TTS）沦为「会动的网页 PPT」的复合通病。
+  2. 配备零第三方依赖的确定性音视频检测脚本 `scripts/inspect_video.py`（基于 `ffprobe`/`ffmpeg` 检测画幅比、平均/峰值分贝、静音死气率并自动按间隔抽帧）与 `references/craft-and-translation-matrix.md`（7 条反 PPT 铁律 + 大白话反馈到工程参数的映射矩阵）。
+  3. 针对视频与软件 QA 的本质差异，在 `/test` 闭环基础上升级 **4 层多轮收敛机制**：① **修补 vs 重构门禁**（拦截 `16:9` 硬塞 `9:16` 套娃等骨架硬伤，禁止在烂骨架上刷漆）；② **大白话翻译器 + 好镜头防倒退锁（`Scene Lock`）**（二轮迭代只重渲被点名镜头/音轨，保护已满意段落）；③ **2 轮封顶熔断 + 外部素材/TTS 换件升级**（区分代码可改项与免费 TTS/缺 SFX 等物理上限）；④ **`video-style-dna.json` 母版基因沉淀**。
+- **Rationale**:
+  - 现有开源视频技能（`claude-remotion-skill`、`video-explainer`、`remotion-video-director`）分别只覆盖纯动效曲线、自有引擎渲染或开拍前分镜，缺乏「参考样片拆骨 + 声画双模态体检 + 大白话反馈防倒退多轮收敛」的完整闭环。
+- **Explicitly Rejected Alternatives**:
+  - 直接照搬软件 `/test` 的纯修补循环：遇到竖屏套娃横屏或机械裸播 TTS 时，单纯微调 CSS 字号跑十轮也达不到样片质感，必须引入骨架重排门禁与素材换件熔断。
