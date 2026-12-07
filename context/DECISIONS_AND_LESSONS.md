@@ -132,3 +132,15 @@
 - **Explicitly Rejected Alternatives**:
   - 直接搬运重型社媒工作台或单点广告法违禁词 API：环境耦合重且无法逐页看图查错字/溢出/安全区或直接改代码重渲。
   - 将小红书运营体检规则全部塞进 `editorial-card-studio`：会膨胀 `/ed` 的上下文并混淆「视觉设计生产」与「平台流量/合规/发后复盘」职责。
+
+## ADR-011: 将 `Fisher0012/ai-skills` 转为 MIT 开源仓库并完成脱敏与外部上手文档升级（2026-12-07）
+
+- **Status**: Active
+- **Decision**:
+  1. 将 `Fisher0012/ai-skills` 可见性由 `private` 转为 `public`，新增根目录 `LICENSE`（MIT 协议，保留 `deep-research/` 与 `gemini-frontend-design/` 上游 Apache-2.0 声明）。
+  2. 清理所有对外文档与 `SKILL.md` 中的硬编码本机路径（`/Users/donnie/Desktop/AI-Skills`），统一改为相对技能目录路径，确保外部用户克隆到任意环境开箱即用。
+  3. 升级根目录 `README.md`，补充面向 Claude Code / Cursor / Codex / Gemini / Antigravity 的 2 分钟安装指南与 12 技能全览速查表。
+- **Rationale**:
+  - 配合小红书技能方法论笔记公开发布，让读者可直接克隆仓库并按需挑 1–2 个技能安装改造。
+- **Explicitly Rejected Alternatives**:
+  - 不做脱敏和路径相对化直接公开：会导致外部用户执行脚本路径报错并暴露本机用户名目录。

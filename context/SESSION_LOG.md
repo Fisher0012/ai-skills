@@ -2,6 +2,11 @@
 
 倒序记录（最新在最前），上限 200 行 / 15 条；超出时归档至 `context/archive/SESSION_LOG_YYYY-MM.md`。
 
+## 2026-12-07 19:15 +08:00 [Gemini]
+- **Summary**: 完成开源前安全与隐私审计（确认零密钥/Cookie/大文件），新增 MIT `LICENSE`，将所有 `SKILL.md`/`docs/`/`AGENTS.md` 中的硬编码个人路径改为相对路径，升级面向外部用户的 `README.md` 快速上手指南，记录 ADR-011，校验推送并将 `Fisher0012/ai-skills` 转为公开仓库。
+- **Files Touched**: `LICENSE`, `README.md`, `AGENTS.md`, `editorial-card-studio/SKILL.md`, `programmatic-video-qa/SKILL.md`, `xhs-note-qa/SKILL.md`, `docs/RS-GUIDE.md`, `docs/CONTEXT-GOVERNANCE-GUIDE.md`, `context/CURRENT_STATE.md`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`
+- **Handoff**: 仓库已开源（`https://github.com/Fisher0012/ai-skills`），可直接附在小红书笔记中供读者克隆使用。
+
 ## 2026-12-07 16:50 +08:00 [Gemini]
 - **Summary**: 调研 GitHub 小红书图文相关开源技能（`ZJU-REAL/Easel`、`Harzva/xhs-skill-suite`、`coinluu/xhs-topic-strategist-skill`、`chinese-seo-compliance`）并对齐用户 3 项核心需求后，自研落地小红书图文全检与闭环精修技能 `xhs-note-qa`（`/xhs` / `/xhs report` / `/xhs review`），含零依赖预检脚本 `audit_xhs_note.py`（正反用例冒烟实测通过）、`xhs-qa-rubric.md` 与 `docs/XHS-NOTE-QA-GUIDE.md`，记录 ADR-010 并双端同步至 Gemini 全局技能库与 GitHub。
 - **Files Touched**: `xhs-note-qa/SKILL.md`, `xhs-note-qa/scripts/audit_xhs_note.py`, `xhs-note-qa/references/xhs-qa-rubric.md`, `docs/XHS-NOTE-QA-GUIDE.md`, `README.md`, `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`

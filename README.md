@@ -1,6 +1,8 @@
 # AI-Skills
 
-Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v3.0 跨 AI（Gemini + Antigravity）Git 治理体系。
+> **别再咔咔收藏 Skill 了，先定位痛点，再针对改造。**
+
+这是 `Fisher0012` 在真实内容创作与产品开发项目中沉淀的开源 **AI Skills 工具库**（MIT 协议），面向 Gemini、Antigravity、Claude Code、Cursor 等主流 AI 工具通用。建议先定位你当前最繁琐的 1–2 个环节，挑对应技能安装试跑，再按自己的工作流微调。
 
 ## 已沉淀技能清单
 
@@ -41,14 +43,18 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 
 ## 快速安装指南
 
-### 方式 A：在 Gemini 中导入技能（推荐）
-1. 在 Gemini 中连接本仓库目录（`/Users/donnie/Desktop/AI-Skills`），或通过 **Skills Manager** 上传对应技能文件夹（如 `reframe/`、`sharpen/`、`git-project-governance/`、`resume/`、`save/`）。
-2. 每个技能文件夹均以 `SKILL.md` 为入口；若包含附属脚本（如 `git-project-governance/scripts/context_guard.py`），需将整个文件夹一起导入。
-3. 也可以直接在 Gemini 对话中让 AI 读取本地 `<skill-name>/SKILL.md` 并调用技能保存功能一键入库。
+### 方式 A：在 Gemini / Antigravity 中导入技能
+1. 将本仓库克隆到本地，通过 **Skills Manager** 上传你需要的单个技能文件夹（如 `xhs-note-qa/`、`editorial-card-studio/`、`reframe/`、`sharpen/`、`adversarial-audit/`、`product-qa-loop/`、`programmatic-video-qa/`）。
+2. 每个技能文件夹均以 `SKILL.md` 为入口；若包含附属脚本（如 `scripts/`、`references/`、`assets/`），请将整个文件夹一起导入。
+3. 也可以在对话中连接本地仓库目录，让 AI 读取对应 `<skill-name>/SKILL.md` 安装。
 
-### 方式 B：在 Antigravity / Claude Code / Cursor 中使用
-- 直接将本仓库 `git clone` 到本地任意工作目录，在项目或对话中引用对应的 `<skill-name>/SKILL.md`。
+### 方式 B：在 Claude Code / Cursor / Codex / Windsurf 中使用
+- 将本仓库克隆到本地工作目录，把需要的 `<skill-name>/` 目录复制到对应工具的技能目录，或在对话中直接引用 `<skill-name>/SKILL.md`。
 - 若启用全局上下文管理机制，在目标项目根目录执行一次部署（详见 [`docs/CONTEXT-GOVERNANCE-GUIDE.md`](docs/CONTEXT-GOVERNANCE-GUIDE.md)），让 `CLAUDE.md`（`@AGENTS.md`）自动生效。
+
+### 推荐用法：先定位痛点，再按需改造
+- 不需要一次全装！先看下方速查表，挑你当前最痛的 1–2 个技能试跑。
+- 结合自己的业务微调 `SKILL.md`，并善用错题本（`qa-regression.md`、`xhs-qa-rules.md`、`video-style-dna.json`）越用越顺手。
 
 ## 速查：什么时候用哪个技能？
 
@@ -64,8 +70,8 @@ Fisher 的个人 AI Skills 资产库与技能工程经验沉淀仓库，遵循 v
 | 拍前拆解参考视频立规矩，或出片后声画体检自动返修 | `/vqa spec` 或 `/vqa` + 大白话感受 | 拍前输出硬性分镜规格书；拍后自动测声画、修代码重渲（带防倒退锁与换件熔断），满意后 `/vqa lock` 固化母版 |
 | 小红书图文发前全检纠错、自动修图改文案，或发后复盘 | `/xhs`（或 `/xhs report` / `/xhs review`） | 脚本初筛 + 逐页看图三维度体检，闭环修文案并改代码重渲复检（带防倒退锁与 `xhs-qa-rules.md` 错题本） |
 
-## 日常维护约定
+## 开源协议与维护约定
 
+- 本仓库自研技能与文档采用 [MIT License](LICENSE) 开源，欢迎自由下载、二次改造并用于个人或商业项目；`deep-research/` 与 `gemini-frontend-design/` 来源于 [`google-gemini/demolab`](https://github.com/google-gemini/demolab)，保留原 Apache-2.0 协议与来源声明。
 - `SKILL.md` 保持精简，只放给 AI 执行的核心规则；面向人的安装教程与使用示例统一放在 `README.md` 与 `docs/`。
-- 所有改动通过 `git-project-governance/scripts/context_guard.py` 校验后再推送。
-- 仓库治理规则见 [`AGENTS.md`](AGENTS.md)，当前状态见 [`context/CURRENT_STATE.md`](context/CURRENT_STATE.md)。
+- 所有改动通过 `git-project-governance/scripts/context_guard.py` 校验后再推送，仓库治理规则见 [`AGENTS.md`](AGENTS.md)。

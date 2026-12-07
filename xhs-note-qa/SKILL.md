@@ -7,7 +7,7 @@ allowed-tools: client
 
 Automate the tedious detail-checking of Xiaohongshu graphic notes by combining a deterministic Python pre-scanner, full-slide multimodal visual inspection, copy/compliance optimization, and closed-loop code re-rendering with anti-regression protection.
 
-Script and reference root: `/Users/donnie/Desktop/AI-Skills/xhs-note-qa` (repo: `Fisher0012/ai-skills`).
+Resolve all `scripts/` and `references/` paths relative to this skill directory (repo: `Fisher0012/ai-skills`).
 
 ## When to Use
 
@@ -30,7 +30,7 @@ Script and reference root: `/Users/donnie/Desktop/AI-Skills/xhs-note-qa` (repo: 
 Run the zero-dependency scanner on the note's copy file and image directory:
 
 ```bash
-python3 /Users/donnie/Desktop/AI-Skills/xhs-note-qa/scripts/audit_xhs_note.py --copy <copy_file> --images <images_dir>
+python3 scripts/audit_xhs_note.py --copy <copy_file> --images <images_dir>
 ```
 
 The script verifies objective hard constraints:
@@ -42,7 +42,7 @@ The script verifies objective hard constraints:
 
 ## Step 2: Multimodal 3-Pillar Audit
 
-Read `/Users/donnie/Desktop/AI-Skills/xhs-note-qa/references/xhs-qa-rubric.md` for detailed thresholds and safe rewrites. Inspect every rendered image directly via `client:view_file` (never judge visual layout solely from HTML or Python code).
+Read `references/xhs-qa-rubric.md` for detailed thresholds and safe rewrites. Inspect every rendered image directly via `client:view_file` (never judge visual layout solely from HTML or Python code).
 
 ### Pillar A: Visual & Layout QA (Every Slide)
 

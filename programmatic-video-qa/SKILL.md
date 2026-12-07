@@ -6,7 +6,7 @@ description: Trigger ALWAYS and IMMEDIATELY whenever the user types "/vqa", "/vq
 
 Bridge the craft gap between amateur "moving webpage PPT" renders and high-retention social promo videos by enforcing a **Step-0 Fail-Closed Asset & Engine Gate**, **Reference-to-Spec storyboard gating**, **multimodal frame + audio checkups**, and **closed-loop re-rendering**.
 
-Script and reference root: `/Users/donnie/Desktop/AI-Skills/programmatic-video-qa` (repo: `Fisher0012/ai-skills`).
+Resolve all `scripts/` and `references/` paths relative to this skill directory (repo: `Fisher0012/ai-skills`).
 
 ## When to Use
 
@@ -34,7 +34,7 @@ Why this is Step 0 (not a round-3 afterthought): Attempting high-craft camera zo
 1. **Patch vs. Rebuild Gate (修补 vs 骨架重构)**:
    - If the target video has a **Structural Skeleton Defect** - (a) `16:9` shrunk inside a `9:16` vertical frame with giant static top/bottom banners, (b) `100%` locked outer chrome where focal content stays `< 40%` of the screen, or (c) wall-of-text script - **refuse cosmetic CSS patching** and rebuild the native canvas/camera choreography first.
 2. **Plain-Talk Translator & Scene Lock (大白话翻译 + 好镜头防倒退锁)**:
-   - Use `/Users/donnie/Desktop/AI-Skills/programmatic-video-qa/references/craft-and-translation-matrix.md` to translate colloquial feedback into exact scale, typography, spring, and audio parameters.
+   - Use `references/craft-and-translation-matrix.md` to translate colloquial feedback into exact scale, typography, spring, and audio parameters.
    - **Scene Lock**: On round 2+, lock all unflagged scenes and audio tracks; re-render only the targeted scene/track.
 3. **2-Loop Circuit Breaker & Style DNA Lock**:
    - Cap auto-fix re-renders at 2 loops. Once approved (or on `/vqa lock`), persist winning tokens and the `tts_phonetic_lexicon` into `video-style-dna.json`.
@@ -42,13 +42,13 @@ Why this is Step 0 (not a round-3 afterthought): Attempting high-craft camera zo
 ## Workflow
 
 ### Mode A: Pre-Production Spec (`/vqa spec`)
-1. Inspect reference video(s) multimodally and run `python3 /Users/donnie/Desktop/AI-Skills/programmatic-video-qa/scripts/inspect_video.py <ref.mp4> --frames-dir /tmp/vqa_ref_frames --interval 2.5`.
+1. Inspect reference video(s) multimodally and run `python3 scripts/inspect_video.py <ref.mp4> --frames-dir /tmp/vqa_ref_frames --interval 2.5`.
 2. Run the **Step 0 BOM Gate** on the current workspace (confirming Remotion/Playwright readiness, real UI screenshots/HTML path, real BGM/SFX audio files, and neural TTS). List any missing parts upfront before writing scene code.
 3. Output the **Timed Storyboard & Structural Spec** per `references/craft-and-translation-matrix.md` (focal occupancy `65%-85%`, dark/light full-screen alternation every `8-12s`, `<= 22` CJK chars/card, causal cursor/counter actions, `display_subtitle` vs `tts_spoken_text` map, and native `9:16` vs `16:9` layout).
 
 ### Mode B: Post-Render Audit & Closed-Loop Fix (`/vqa` & `/vqa report`)
 1. **Run `inspect_video.py` + Step 0 BOM Audit FIRST**:
-   - Run `python3 /Users/donnie/Desktop/AI-Skills/programmatic-video-qa/scripts/inspect_video.py <target.mp4> --frames-dir /tmp/vqa_target_frames --interval 2.5`.
+   - Run `python3 scripts/inspect_video.py <target.mp4> --frames-dir /tmp/vqa_target_frames --interval 2.5`.
    - Audit the production codebase against **Step 0 (Engine / Real UI / Real Audio & SFX)**.
    - **Fail-Closed Rule**: If the codebase failed Step 0 (e.g., used Pillow static slide stitching, fake drawn boxes, or FFmpeg `sine` beep SFX), **HALT blind re-rendering**, report the exact Step-0 violations plainly, and either switch to the real stack (if available) or pause for the missing assets / Antigravity handoff.
 2. **Multimodal 7-Dimension Audit**:

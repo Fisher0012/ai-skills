@@ -6,7 +6,7 @@ description: Trigger ALWAYS and IMMEDIATELY whenever the user types "/ed" (or as
 
 Produce crisp, magazine-grade graphic cards, multi-page editorial decks, and scroll-stopping covers by separating **visual tokens** (`DESIGN.md` + `tokens.css`), **modular master layouts** (`deck-shell.html`), and **content data** (`deck.json`), verified by deterministic DOM checks and mandatory visual screenshot self-critique.
 
-Asset, reference, and script root: `/Users/donnie/Desktop/AI-Skills/editorial-card-studio` (repo: `Fisher0012/ai-skills`).
+Resolve all `scripts/`, `references/`, and `assets/` paths relative to this skill directory (repo: `Fisher0012/ai-skills`).
 
 ## When to Use
 

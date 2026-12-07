@@ -23,7 +23,7 @@
 将校验脚本复制到 `/tmp/context_guard.py`（或直接从本仓库路径调用），便于 Gemini 队列和本地 Git 钩子统一执行：
 
 ```bash
-cp /Users/donnie/Desktop/AI-Skills/git-project-governance/scripts/context_guard.py /tmp/context_guard.py
+cp <你的本地 ai-skills 目录>/git-project-governance/scripts/context_guard.py /tmp/context_guard.py
 chmod +x /tmp/context_guard.py
 ```
 
@@ -86,4 +86,4 @@ chmod +x .githooks/pre-commit
 - **每 10 个会话或 `AGENTS.md` 超过 130 行时做一次规则瘦身**：删掉已过时的临时补丁规则，把旧日志归档到 `context/archive/`。
 - **绝不双写规则**：`CLAUDE.md` 永远只保留 `@AGENTS.md` 一行。
 - **历史归档严格隔离**：一旦仓库启用了 `context/`，旧的 `handoff/`、`archive/` 只作历史存档，不再当活跃规则读取。
-- **macOS 桌面权限注意**：`LocalGitHubQueue` 后台进程受 macOS TCC 限制无法直接操作 `/Users/donnie/Desktop` 下的仓库，通过 `/tmp/gemini_gh_queue/repos/Fisher0012__<repo>` 镜像同步推送后再与桌面目录保持一致即可。
+- **macOS 桌面权限注意**：若后台 Git 队列进程受 macOS TCC 限制无法直接访问桌面目录，可将同步镜像放在 `/tmp/` 或用户工作目录下操作后再同步回项目目录。

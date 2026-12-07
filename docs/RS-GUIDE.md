@@ -11,7 +11,7 @@
 
 ### 在 Gemini 中安装
 1. **单文件导入**：进入 Gemini 的 **Skills Manager**，分别上传 `reframe/SKILL.md` 与 `sharpen/SKILL.md`（或上传整个 `reframe/`、`sharpen/` 文件夹）。
-2. **对话内安装**：在已连接 `/Users/donnie/Desktop/AI-Skills` 的对话中，直接告诉 Gemini：「帮我把本地 `reframe` 和 `sharpen` 安装到我的技能库」。
+2. **对话内安装**：在已连接 `<你的本地 ai-skills 目录>` 的对话中，直接告诉 Gemini：「帮我把本地 `reframe` 和 `sharpen` 安装到我的技能库」。
 3. **验证安装成功**：检查技能列表中已出现 `reframe` 与 `sharpen` 且处于启用状态。
 
 ### 在 Antigravity / Claude Code / Cursor 中使用

@@ -23,7 +23,7 @@
 ## 3. 确定性校验命令（提交前必跑）
 
 ```bash
-python3 /Users/donnie/Desktop/AI-Skills/git-project-governance/scripts/context_guard.py /Users/donnie/Desktop/AI-Skills
+python3 git-project-governance/scripts/context_guard.py .
 ```
 
 - 校验内容：行预算、`TASKS.json` schema 与 `done` 项的 `verified_at`、敏感信息/密钥/大于 10MB 文件拦截、以及改动业务文件时同步更新 `context/`。

@@ -2,8 +2,8 @@
 
 - **Last Updated**: 2026-12-07 16:50 +08:00
 - **Active Stage Gate**: Stage 2 — 持续迭代与个人高频核心技能沉淀
-- **Repository**: `https://github.com/Fisher0012/ai-skills` (private, `main`)
-- **Local Path**: `/Users/donnie/Desktop/AI-Skills`
+- **Repository**: `https://github.com/Fisher0012/ai-skills` (public, `main`, MIT License)
+- **Local Path**: `<local ai-skills clone>`
 
 ## 当前已入库技能（12 个）与配套手册
 
