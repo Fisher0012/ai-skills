@@ -110,3 +110,13 @@
 - **Status**: Active
 - **Root Cause**: v1.0 把「换零件（引擎受限退化为 Pillow 拼图、用代码画假界面框、用免费机械 TTS 与 FFmpeg 正弦波合成假音效）」放在第 3 层兜底，导致目标窗口 Agent 在底层零件残缺的沙盒里强行硬凑镜头推拉和音效，产出的成片反而比第一版更劣质。
 - **Fix**: 立即将 `programmatic-video-qa` 升级为 **v1.1**，把三大零件门禁（**Engine Gate** 禁 Pillow 静态拼图冒充动效、**Real UI Gate** 禁代码手绘假软件框、**Real Audio & SFX Gate** 禁 FFmpeg `sine`/`aevalsrc` 电子嘟嘟声冒充音效）前置为 **Step 0 Fail-Closed 硬门槛**；任一门禁不过立即停机报缺件或生成工程包交接 Antigravity，绝不强行凑合出片。
+
+## ADR-009: 依赖本机浏览器内核（Remotion/Chrome）的视频制作直接由 Antigravity 从零端到端执行（2026-12-07）
+
+- **Status**: Active
+- **Decision**:
+  - 凡重度依赖本机 `/Applications/Google Chrome.app` 无头渲染与实时画面反馈的编程式视频制作任务（如 Remotion 推广视频），直接将参考样片与精简核心约束交给 **Antigravity** 从零端到端设计、渲染并自检出片，不在 Gemini 受限沙盒内盲写工程代码再半路转交。
+- **Rationale**:
+  - Gemini 桌面沙盒拦截本机 Chrome 启动权限，无法看到实际渲染帧；在沙盒中盲写几百行 Remotion 再跨工具交接，既增加链路复杂度又限制接盘模型自由发挥。
+- **Explicitly Rejected Alternatives**:
+  - 由 Gemini 沙盒盲写完整 Remotion 代码推 GitHub 后再让 Antigravity 半路接盘调优：链路繁琐且容易引入未经实测的二手包袱。

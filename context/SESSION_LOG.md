@@ -2,6 +2,11 @@
 
 倒序记录（最新在最前），上限 200 行 / 15 条；超出时归档至 `context/archive/SESSION_LOG_YYYY-MM.md`。
 
+## 2026-12-07 17:30 +09:00 [Gemini]
+- **Summary**: 执行 `/save` 封箱：汇总本窗口新增入库并同步至 Gemini 全局的 3 个自研高频技能（`adversarial-audit` `/audit` + 外部分享 ZIP 包、`product-qa-loop` `/test`、`programmatic-video-qa` `/vqa` v1.1 含 `Reflexion-002` Step-0 停机门禁），并沉淀 `ADR-009`（需本机 Chrome 渲染的 Remotion 视频工程直接由 Antigravity 从零端到端制作，避免 Gemini 沙盒盲写半成品交接）。
+- **Files Touched**: `context/CURRENT_STATE.md`, `context/TASKS.json`, `context/DECISIONS_AND_LESSONS.md`, `context/SESSION_LOG.md`
+- **Handoff**: 全仓 11 个技能与 Gemini 全局技能库双向一致，`context_guard.py` 校验通过；新窗口输入 `/resume ai-skills` 即可无缝接力。
+
 ## 2026-12-07 12:30 +09:00 [Gemini]
 - **Summary**: 根据用户首轮实战翻车反馈（原窗口在残缺零件上硬凑动效与合成假音效导致成片极差），触发实时 `Reflexion-002`，将 `programmatic-video-qa` 升级至 **v1.1**：把「3 大零件检查（禁 Pillow 静态拼图退化、禁代码画假 UI 框、禁 FFmpeg 正弦波假音效与机械 TTS）」从第 3 层直接前置为 **Step 0 Fail-Closed 停机门禁**，同步更新 Gemini 全局技能并推送至 GitHub。
 - **Files Touched**: `programmatic-video-qa/SKILL.md`, `context/DECISIONS_AND_LESSONS.md`, `context/TASKS.json`, `context/SESSION_LOG.md`
